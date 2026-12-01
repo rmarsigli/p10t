@@ -8,6 +8,10 @@ import re
 from dataclasses import dataclass, field
 from pathlib import Path
 
+# The one word count p10t uses — shared with scene-budget and wordcount, so the
+# figure on the title page is the figure every density divides by.
+from p10t_text.words import count_words  # noqa: F401  (re-exported)
+
 SEPARATORS = r"[-–—·]"
 
 #: "## 2 - Os seis minutos - 900", optionally followed by another
@@ -53,14 +57,6 @@ class ParsedChapter:
         return sum(1 for block in self.blocks if block.kind == "scene_break")
 
 
-def count_words(text):
-    """Count tokens carrying at least one alphanumeric character.
-
-    A bare em dash opening a line of dialogue is punctuation, not a word,
-    and counting it would inflate the figure printed on the title page.
-    """
-    return sum(1 for token in text.split()
-               if any(char.isalnum() for char in token))
 
 
 def _classify(line):
