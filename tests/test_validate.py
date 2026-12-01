@@ -254,6 +254,48 @@ class TestSkillRefs(unittest.TestCase):
                          encoding="utf-8")
             self.assertEqual(failures(run(root), "skill-refs"), [])
 
+    def test_paused_skills_are_not_checked(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = build(tmp)
+            d = root / "paused" / "gamma-three"
+            d.mkdir(parents=True)
+            (d / "SKILL.md").write_text(
+                SKILL.format(name="gamma-three", description="Dormant.")
+                + "\n## Relationship to other skills\n\n"
+                  "| Skill | How |\n|---|---|\n| `delta-four` | gone |\n",
+                encoding="utf-8")
+            self.assertEqual(failures(run(root), "skill-refs"), [])
+
+
+class TestShared(unittest.TestCase):
+    def _two_skills_sharing(self, tmp, first, second):
+        root = build(tmp)
+        (root / ".claude/skills/alpha-one/piece.md").write_text(first, encoding="utf-8")
+        (root / ".claude/skills/beta-two/piece.md").write_text(second, encoding="utf-8")
+        return root
+
+    def test_identical_copies_pass(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = self._two_skills_sharing(tmp, "same\n", "same\n")
+            report = run(root)
+        self.assertEqual(failures(report, "shared"), [])
+        self.assertFalse(skipped(report, "shared"))
+
+    def test_drifted_copies_fail(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = self._two_skills_sharing(tmp, "same\n", "edited in one place\n")
+            found = failures(run(root), "shared")
+        self.assertEqual(len(found), 1)
+        self.assertIn("piece.md", found[0])
+        self.assertIn("alpha-one", found[0])
+        self.assertIn("beta-two", found[0])
+
+    def test_no_shared_file_is_a_skip(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            report = run(build(tmp))
+        self.assertTrue(skipped(report, "shared"))
+        self.assertEqual(failures(report, "shared"), [])
+
 
 class TestPlaceholders(unittest.TestCase):
     def test_uninitialized_template_is_skipped(self):

@@ -20,7 +20,7 @@ Instructions are in English. **Detection signals and examples appear in the targ
 
 ## How density is measured
 
-**The unit is occurrences per 1,000 words of chapter text.** One unit, everywhere: `analyze-chapter`, `review-revision`, `draft-scene` budgets, `consolidate-style` ceilings, `review-book` aggregates.
+**The unit is occurrences per 1,000 words of chapter text.** One unit, everywhere: `analyze-chapter`, `review-revision`, `consolidate-style` ceilings, `review-book` aggregates.
 
 ```
 density = (occurrences in the chapter / chapter word count) × 1000

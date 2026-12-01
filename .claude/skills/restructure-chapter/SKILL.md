@@ -17,7 +17,7 @@ description: Rebuilds the obligations of a chapter that already exists, from wha
 
 **Input.** The chapter, plus the diagnosis if one exists (a `critique-chapter` finding, a `check-arc` finding, a `review-book` note, or the author's own complaint). If none is given, the skill diagnoses first.
 
-**Output.** `{chapter}_restructure.md` next to the chapter — a plan, presented against the current structure. **Never applied to the manuscript.** Once validated, the author executes it, or hands individual scenes to `draft-scene` and `expand-beat`.
+**Output.** `{chapter}_restructure.md` next to the chapter — a plan, presented against the current structure. **Never applied to the manuscript.** Once validated, the author executes it — new scenes get a contract from `outline-chapter` first, and sentence-level seams can go to `revise-passage`.
 
 > **Write the plan in the project's output language.**
 
@@ -157,7 +157,7 @@ List every downstream chapter the plan touches. If the blast radius is large, sa
 {plot decisions this plan needs from the author and cannot make}
 ```
 
-Close with the execution route: which scenes the author rewrites themselves, which go to `draft-scene` (new scenes with a full contract), which go to `expand-beat` (a beat that needs texture), and a note to re-run `analyze-chapter` on the result.
+Close with the execution route: the order in which the author makes the moves, which new scenes need a contract from `outline-chapter` before they are written, which sentence-level seams go to `revise-passage`, and a note to re-run `critique-chapter` and `analyze-chapter` on the result.
 
 ---
 
@@ -184,6 +184,5 @@ Close with the execution route: which scenes the author rewrites themselves, whi
 | `review-book` | Its structural findings route here, chapter by chapter |
 | `revise-passage` | Hands off here when a passage's problem is upstream of the sentences |
 | `outline-chapter` | Same obligations model, forwards instead of backwards; produces contracts for the plan's new scenes |
-| `draft-scene` | Executes the new scenes this plan specifies |
 | `check-consistency` | Run after execution — restructuring is the operation most likely to break knowledge states |
 | `analyze-chapter` | Re-run on the restructured chapter; the density figures of the old version no longer apply |

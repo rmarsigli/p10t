@@ -1,6 +1,6 @@
 # Template — Chapter Outline
 
-Skeleton produced by `outline-chapter` and consumed by `draft-scene`.
+Skeleton produced by `outline-chapter` — the contract the author writes the chapter against.
 
 > **Write the outline in the project's output language.**
 

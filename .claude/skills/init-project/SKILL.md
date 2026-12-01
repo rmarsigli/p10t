@@ -32,6 +32,8 @@ A bootstrap that asks twenty questions never gets finished. The interview is sev
 
 ### Step 1 — Detect the starting state
 
+**First, check that a book is what is being set up.** Someone evaluating articles, posts, newsletters or other short pieces needs no initialization at all: route them to `critique-text` and `analyze-text`, which run on any file or pasted text, and stop.
+
 Check what exists:
 
 - **Fresh clone** (config files still contain `{placeholders}`) → full bootstrap
@@ -68,17 +70,15 @@ Show what was set, what was defaulted, and where to change each thing later. One
 The fork that matters:
 
 **Existing manuscript** → suggest the extraction sequence:
-1. `define-persona` (bootstrap mode — point it at the chapters you consider most yours)
-2. `build-worldbuilding` + `create-character` (extract mode)
-3. `critique-chapter`, then `analyze-chapter`, on the first chapter → the revision cycle begins
+1. `build-worldbuilding` + `create-character` (extract mode)
+2. `critique-chapter`, then `analyze-chapter`, on the chapter the author considers most *theirs* → the revision cycle begins, and the constructions they defend there become the first entries in `persona.md`
 
 **Blank page** → suggest the creation sequence:
-1. `define-persona` (bootstrap mode — bring earlier writing produced without AI, the most valuable corpus)
-2. `define-references`
-3. `build-worldbuilding` + `create-character` (create mode)
-4. `outline-chapter` → `draft-scene`
+1. `build-worldbuilding` + `create-character` (create mode)
+2. `outline-chapter` → the author writes the chapter
+3. `critique-chapter`, then `analyze-chapter` → the revision cycle begins
 
-Either way, close with: the system starts weak and compounds. The first chapter's cycle teaches the next one.
+Either way, close with: the system starts weak and compounds. `persona.md` starts empty on purpose — it fills from the author's own rulings, and the first chapter's cycle teaches the next one.
 
 ---
 
@@ -99,4 +99,4 @@ Either way, close with: the system starts weak and compounds. The first chapter'
 | Skill | Relationship |
 |---|---|
 | All | This one makes the project they run inside |
-| `define-persona` | Always the recommended next step |
+| `critique-chapter` | The first skill of the revision cycle, on the chapter the author considers most theirs |

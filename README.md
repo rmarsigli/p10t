@@ -1,6 +1,6 @@
 # p10t
 
-**A local hub for writing and revising long-form fiction with an AI agent - voice, craft and consistency, with human curation at its core.**
+**A local system for evaluating writing with an AI agent - long-form fiction and short texts alike: voice, craft and consistency, with human curation at its core.**
 
 `p10t` is short for **palimpsest** - the scraped and rewritten manuscript, where the older text still shows through beneath the new. That is exactly what this system does: you write over the machine layer until only your voice remains.
 
@@ -12,11 +12,13 @@ You are writing a book. You want a machine's help without the book ending up sou
 
 The obvious approach - ask a chatbot to write a chapter, then edit it - fails in a specific way. The machine's fingerprints are not in its word choice, which you would catch. They are in the *shape* of its sentences, repeated across a hundred thousand words until the prose reads smooth and anonymous. You cannot edit that out by hand, because by chapter forty you no longer see it.
 
-p10t attacks that from the other side. It is a set of twenty-three instructions an AI coding agent follows, plus a folder of files describing **your** book: how you write, who your characters are, what your world does not explain. Point it at a chapter and it does not rewrite anything. It hands the chapter back to you **measured** - every suspect construction quoted, counted, and compared against what you have already declared to be your own voice. You rule on each one. Your rulings become permanent, and the next chapter is judged against them.
+p10t attacks that from the other side. It is a set of twenty-one instructions an AI coding agent follows, plus a folder of files describing **your** book: how you write, who your characters are, what your world does not explain. Point it at a chapter and it does not rewrite anything. It hands the chapter back to you **measured** - every suspect construction quoted, counted, and compared against what you have already declared to be your own voice. You rule on each one. Your rulings become permanent, and the next chapter is judged against them.
 
 The unit is `occurrences per 1,000 words`. That matters more than it sounds: an editor tells you a chapter feels overwritten, and you have an opinion to argue with. p10t tells you the figure is 4.5 against a ceiling of 2.0, and it will be the same figure next week.
 
 It also reads the chapter the way an editor does, and asks the question the markers cannot: **does it work?** Does each scene earn its place, does the reader follow, believe, keep turning pages - and where it fails, is the problem in the sentences, the scene, or three chapters upstream? No grades: every finding names what happens to the reader (*lost*, *impatient*, *has seen it*), and the verdict is decided by rule from the findings, so you contest it by contesting a finding.
+
+**It works on short texts too.** An article, a LinkedIn post, a newsletter issue, a tutorial, a page of copy: point `critique-text` at it and it judges the piece against what the piece sets out to do - its purpose, its reader, its channel - and `analyze-text` shows you the constructions that make it read as generated. No book, no setup, no persona. And no verdict on who wrote it: that cannot be measured, and the tool says so instead of guessing.
 
 **Three things it does that a careful human reader cannot:**
 
@@ -24,7 +26,7 @@ It also reads the chapter the way an editor does, and asks the question the mark
 - **Holds the continuity contract** - timeline arithmetic, and who knows what *when*, across the whole manuscript.
 - **Remembers your decisions.** Protect a phrase once and nothing suggests cutting it again. Human editors forget; a new editor never knew.
 
-**Who it is for:** anyone writing long-form fiction who wants a rigorous second reader that remembers every decision - and, when drafting with an AI agent, would rather the result be theirs. It is a working system, not a demo, and it runs entirely on your machine - plain markdown files in a git repository, no service, no account, nothing uploaded.
+**Who it is for:** anyone writing long-form fiction who wants a rigorous second reader that remembers every decision, and anyone publishing shorter texts who wants to know, before publishing, whether the piece does its job and what in it reads as machine-made. It is a working system, not a demo, and it runs entirely on your machine - plain markdown files in a git repository, no service, no account, nothing uploaded.
 
 > **A note on language.** All instructions, skills, and templates are written in English - the language LLMs handle most reliably, and it keeps the project portable. **Your manuscript and all generated output stay in your language.** Set it in `.project/config/project.yaml`.
 
@@ -57,7 +59,7 @@ No stylistic decision is automatic. The system flags, quotes, and suggests - the
 The system does not ask "how do you want to write?". It reads what you have already written, identifies what is yours, and starts defending it. Elevated vocabulary is not a flaw if it is yours. A tic you recognize and want to keep stops being a tic - it becomes a signature.
 
 **3. Preventing beats fixing.**
-LLM tics mark sentence *structure*, not just word choice. Rewriting afterwards is cosmetic. The system's endgame is prose that is **born** in the right voice, carrying persona, world, and constraints from the first token.
+LLM tics mark sentence *structure*, not just word choice. Rewriting afterwards is cosmetic. The system's endgame is prose that is **born** in the right voice, carrying persona, world, and constraints from the first token. The generation layer that would do it is **paused** until the critique instruments are calibrated on real texts - see the [Roadmap](#roadmap).
 
 ---
 
@@ -73,7 +75,7 @@ Stated up front, because each of these is a fair question to ask of a system lik
 
 **It is not a publisher.** Publishing houses sell capital, distribution, rights and imprint. Editing is a service they bundle, not the product. p10t touches none of it.
 
-**It is not finished, and it is not widely tested.** The revision cycle - `analyze-chapter` → `R:` → rewrite → `review-revision` - has run on a real manuscript. The generation and knowledge layers have not been exercised at book length. Detection signals are calibrated for `[pt-BR]` and `[en]` only. Expect the ceilings in `framework.md` to move. See the [Roadmap](#roadmap).
+**It is not finished, and it is not widely tested.** The revision cycle - `analyze-chapter` → `R:` → rewrite → `review-revision` - has run on a real manuscript. The knowledge layer has not been exercised at book length, and the short-text instruments have not yet run on a real corpus. Detection signals exist for `[pt-BR]` and `[en]` only. Expect the ceilings in `framework.md` to move. See the [Roadmap](#roadmap).
 
 ---
 
@@ -91,9 +93,9 @@ There is a known spectrum:
 | 4 | AI as drafter, passed off as solo authorship | Reputationally risky |
 | 5 | AI generating whole books unsupervised | Poorly regarded |
 
-`p10t` is built for **levels 1 to 3, with 3 as the ceiling** - and so that level 3 output is indistinguishable in quality from level 0.
+`p10t` is designed for **levels 1 to 3, with 3 as the ceiling** - and, as shipped today, it **operates at levels 1 and 2 only**: the generation layer is paused.
 
-Most use will sit below the ceiling, and that is the intended shape. The analysis and learning layers generate no prose at all: `analyze-chapter`, `review-revision`, `scan-recurrences` and `consolidate-style` read what you wrote and hand it back measured, which is level 2 with nothing to declare beyond having used a tool. Working out a chapter's obligations before writing it is level 1. Only the generation layer reaches level 3, and only when you ask it to.
+That is the intended shape. The analysis and learning layers generate no prose at all: `analyze-chapter`, `critique-chapter`, `critique-text`, `analyze-text`, `review-revision`, `scan-recurrences` and `consolidate-style` read what you wrote and hand it back measured or judged, which is level 2 with nothing to declare beyond having used a tool. Working out a chapter's obligations before writing it is level 1. `revise-passage` proposes a rewrite of a passage you point at, as a comparison you rule on. Level 3 belonged to the generation layer, which is paused (`paused/README.md`).
 
 Levels 4 and 5 are outside the design rather than guarded against. Level 5 has nowhere to put curation, and curation is the entire mechanism. Level 4 is not a technical state but a choice about what you say afterwards - and the system's answer to it is to make the honest version cheap, because by then the record of every decision already exists.
 
@@ -118,20 +120,22 @@ Declaring "I used AI for 40% of this project" is honest. What changes with this 
 ├── docs/
 │   └── export.md                Dependencies and use of the exporter
 ├── scripts/
+│   ├── wordcount                The one word count every density divides by
 │   ├── scene-budget             Per-scene word counts vs. the header budgets
 │   ├── validate                 Structural checks over the markdown
 │   └── export                   Manuscript to .docx, .epub and .pdf
 ├── .claude/
 │   └── skills/                  ── WHAT THE SYSTEM DOES ──
 │       ├── init-project/        critique-chapter/    analyze-chapter/
-│       ├── scan-recurrences/    review-revision/     define-persona/
-│       ├── define-references/   build-worldbuilding/ create-character/
-│       ├── outline-chapter/     draft-scene/         revise-passage/
-│       ├── expand-beat/         restructure-chapter/ review-book/
-│       ├── check-consistency/   check-arc/           update-preserve-list/
-│       ├── consolidate-style/
-│       ├── define-localization/ translate-chapter/
-│       └── review-translation/
+│       ├── scan-recurrences/    review-revision/     build-worldbuilding/
+│       ├── create-character/    outline-chapter/     revise-passage/
+│       ├── restructure-chapter/ review-book/         check-consistency/
+│       ├── check-arc/           update-preserve-list/ consolidate-style/
+│       ├── define-localization/ translate-chapter/   review-translation/
+│       ├── commit/
+│       ├── critique-text/       SKILL.md + writing.md + piece.md (self-contained)
+│       └── analyze-text/        SKILL.md + markers.md + piece.md (self-contained)
+├── paused/                      Skills kept for resumption, outside discovery
 └── .project/
     ├── CLAUDE.md                Knowledge hub guide
     │
@@ -171,7 +175,7 @@ Declaring "I used AI for 40% of this project" is honest. What changes with this 
 
 The split is deliberate: **`.claude/skills/` is what the system does** (machinery - identical across all books), **`.project/` is what the system knows** (this book's voice, world, and decisions). Behaviour in one place, state in the other.
 
-**Portability.** Both directories copy to another book. Skills and `templates/` are generic; `config/`, `knowledge/`, and `reports/` are project-specific and get repopulated each time.
+**Portability.** Both directories copy to another book. Skills and `templates/` are generic; `config/`, `knowledge/`, and `reports/` are project-specific and get repopulated each time. `critique-text` and `analyze-text` go further: each carries its references in its own directory, so either can be copied alone into any folder of texts.
 
 ### Manuscript layout
 
@@ -260,9 +264,42 @@ The second instrument. Where the 14 categories count what generation leaves in p
 
 ---
 
+## Short texts
+
+A **piece** is a text that stands on its own: an article, a post, a newsletter issue, a tutorial, copy, a professional email. It has no book around it, so it has no persona built over months and no world to stay consistent with. What it has is a **contract** - what it sets out to do, for whom, and where - written as frontmatter or inferred and confirmed with you before anything is judged:
+
+```yaml
+---
+type: social          # article | report | tutorial | social | newsletter | copy | email | other
+purpose: "a founder who never considered pricing by seat starts to doubt it"
+audience: "early-stage SaaS founders"
+channel: LinkedIn
+keep: ["the line about the second invoice"]
+---
+```
+
+Each type is a **profile** that says what the form requires - numbered steps in a tutorial, line breaks in a post, the inverted pyramid in a report - and those conventions are never findings in either instrument.
+
+**`critique-text`** judges whether the piece does what it sets out to do, across thirteen categories in four groups:
+
+| Group | Categories | The reader... |
+| --- | --- | --- |
+| **Promise** | purpose · promise kept · audience | ...cannot say what the text is for; the headline promised something else |
+| **Structure** | opening · progression · ending | ...stops at the second line; reaches the end and does not know what to do |
+| **Substance** | claims and support · specificity · contribution | ...does not believe it; has read it a hundred times |
+| **Execution** | clarity · concision · voice and register · format | ...rereads; is talked at; scrolls past the wall of bullets |
+
+Same discipline as the craft critique: a reader effect from a closed list for every finding, no grades and no readability score, and a verdict decided by rule - *does what it sets out to do*, *with reservations*, *not yet* - where the categories that decide depend on the profile. It lists the claims a reader would need to verify and never rules on whether they are true.
+
+**`analyze-text`** reports the marks of generation in short texts: the shared categories of the fiction framework (reframes, negation lists, generated register, dashes...) plus nine of its own - the opening formula, the closing formula, the template structure, the announced reveal, staircase paragraphs, formatting saturation, inflated stakes, empty authority, reflexive balance. Below 1,000 words it reports occurrences, not a density, because a rate built on two occurrences is noise; instead each category says how many occurrences a reader notices, and a marker in the first or last line counts at one. A folder of pieces is a **collection**, and the honest way to measure a writer of short texts is across it - the same opening in twenty posts is what a regular reader learns to skip.
+
+**It never says who wrote the text.** No percentage, no probability, no "likely AI": every one of these constructions occurs in human writing, a short text is too small a sample, and a report that names a probability reads as evidence against someone. It describes the text, and the writer decides.
+
+---
+
 ## The skills
 
-Twenty-three skills: `init-project` for bootstrap, `commit` for the history, and twenty-one across seven working layers. Each is a `SKILL.md` the agent reads and follows - no runtime, no dependencies.
+Twenty-one skills: `init-project` for bootstrap, `commit` for the history, and nineteen across seven working layers. Each is a `SKILL.md` the agent reads and follows - no runtime, no dependencies. Four more are **paused** in `paused/` - see the end of this section.
 
 **`commit`** - Writes a commit using the convention below: infers the type and scope from what changed, proposes one line, and commits only after you approve it. Warns before moving the boundary `review-revision` depends on. It is the only skill that touches git, it runs only when you ask, and no other skill may invoke it.
 
@@ -276,27 +313,17 @@ Twenty-three skills: `init-project` for bootstrap, `commit` for the history, and
 
 **`review-revision`** - Closes the loop. After you revise a chapter, evaluates the result across six axes: introduced errors, rewrite quality, inverted problems (over-correcting into the opposite flaw), residual density, continuity gaps, and - when the chapter had a critique - which craft findings were resolved and how the verdict moved. Answers, explicitly, any questions you left in your annotations.
 
-### Foundation layer
-
-**`define-persona`** - Builds `config/persona.md`, the foundation of everything. Not a questionnaire: reads your corpus, extracts hypotheses about your voice, and interviews you to refine. The persona is extracted, not invented.
-
-**`define-references`** - Turns "I love Murakami" into borrowing instructions a generation pass can follow: what exactly to take, what explicitly NOT to take, where it shows up. The NOT list prevents pastiche.
-
 ### Knowledge layer
 
 **`build-worldbuilding`** - The world as a **consistency contract, not an encyclopaedia**. Every rule needs what it makes possible, what it costs, and who knows it. Includes the deliberately-unexplained list - mysteries no generation pass may accidentally solve. Modes: extract (from manuscript) or create (dialogue).
 
 **`create-character`** - Character sheets that keep characters *writable*: voice first (verbatim sample lines), consistency rules second, the want/need/fear/lie engine third. Detects voice drift across a long manuscript. Modes: extract or create.
 
-### Generation layer
+### Planning and revision layer
 
-**`outline-chapter`** - The chapter as **obligations, not summary**: debt to pay, seeds to plant, and protections - what must NOT happen. The validated outline is the contract drafting executes against.
-
-**`draft-scene`** - The critical piece. Loads *everything* (persona, references, world, characters, preserve list, recurrence blocklist, the 14 categories as negative constraints), drafts against the contract, **self-audits against the project's own analysis before you ever see it**, and delivers with honest notes on every interpretive choice. The draft is a proposal; the metric is how much survives your curation.
+**`outline-chapter`** - The chapter as **obligations, not summary**: debt to pay, seeds to plant, and protections - what must NOT happen. The validated outline is the contract you write the chapter against.
 
 **`revise-passage`** - Surgical rewriting of existing text. Diagnoses before cutting, preserves every word of yours that can stay, presents as annotated comparison. If the passage is fine, says so.
-
-**`expand-beat`** - From a one-line beat to drafted prose. The beat is your plot decision; expansion adds texture, never events.
 
 **`restructure-chapter`** - For chapters whose problem is scene design, not sentences. Rebuilds the chapter's obligations backwards from what is on the page, then proposes what to move, merge, compress, cut, or add - naming, for every cut, which surviving scene carries its load. Delivers a plan against the current structure, never a rewrite, and reports the blast radius: restructuring is the one operation that routinely breaks *other* chapters.
 
@@ -312,7 +339,7 @@ Twenty-three skills: `init-project` for bootstrap, `commit` for the history, and
 
 **`update-preserve-list`** - Harvests your protection decisions from annotations into the preserve list, and retires entries whose phrases were cut. Proposes in batch; never promotes silently.
 
-**`consolidate-style`** - Reads the accumulated decision history, finds patterns (three occurrences make a pattern; one makes an anecdote), and proposes evidence-backed persona updates. The mechanism by which the system genuinely learns your voice.
+**`consolidate-style`** - Reads the accumulated decision history, finds patterns (three occurrences make a pattern; one makes an anecdote), and proposes evidence-backed persona updates. The mechanism by which the system genuinely learns your voice - and, with `define-persona` paused, the only one that writes `persona.md`. The file starts empty on purpose and fills from your own rulings.
 
 ### Localization layer
 
@@ -325,6 +352,18 @@ Optional, and **additive**: it modifies no other skill and no existing `.project
 **`review-translation`** - Blind back-translation first, before the source is loaded, so meaning drift shows up instead of being reproduced. Then contract compliance, a tic sweep against the target watchlist, locked-pair consistency, and staleness against the source commit. It hunts *additions* hardest - the characteristic failure of a generated translation is not error but helpfulness: filling an ellipsis, resolving an ambiguity the book kept open. It never clears the native-reader gate; only a human does that.
 
 **The setting never moves.** A French edition of a book set in the United States keeps the county, the feds, the sycamore - it says *comté*, *platane d'Occident*. Translation changes the language, never the map.
+
+### Short-text layer
+
+Self-contained: each skill carries its references in its own directory and needs nothing from `.project/`. See [Short texts](#short-texts).
+
+**`critique-text`** - Judges an article, post, newsletter, tutorial, copy or email against its own contract, across thirteen categories. Reader's log first, contract confirmed before judging, every finding with its quote, reader effect, severity and level, verdict by rule. Works on a file, pasted text or a collection.
+
+**`analyze-text`** - Reports the marks of generation in a short text, with literal quotes, counts, the position of each mark and priorities. Densities only from 1,000 words, across a collection when no single piece is long enough. Never states who wrote the text.
+
+### Paused
+
+`define-persona`, `define-references`, `draft-scene` and `expand-beat` - the voice-reproduction layer, which read your writing in order to generate more of it - are kept in `paused/`, outside discovery. They were not in use and not at the level the rest of the system holds itself to. `persona.md` stays, because the analysis depends on its signatures; it now fills from evidence. Why, and how to resume one: [`paused/README.md`](paused/README.md).
 
 ---
 
@@ -364,7 +403,7 @@ Optional, and **additive**: it modifies no other skill and no existing `.project
 
 **Commit before you rewrite.** One `git commit` between step 3 and step 4 gives `review-revision` an exact diff of what changed instead of a reconstruction from quotes. It is the cheapest habit in the system.
 
-**The revision log is not optional.** Step 4 always writes an entry to `reports/revision-log.md` - `consolidate-style`, `update-preserve-list`, and `define-persona`'s update mode all read it as their source. A skipped entry is a set of decisions that never reaches your persona, and the loop stops compounding without telling you.
+**The revision log is not optional.** Step 5 always writes an entry to `reports/revision-log.md` - `consolidate-style` and `update-preserve-list` both read it as their source. A skipped entry is a set of decisions that never reaches your persona, and the loop stops compounding without telling you.
 
 **The `R:` annotation is the heart of the system.** It is where human curation happens and where the system learns. A real example (author writing in Portuguese):
 
@@ -418,7 +457,7 @@ cut(02.05): park the Vera diagnosis
 
 **No skill commits on its own.** Skills may suggest a commit line in their closing output; only `commit` writes to git, and only when you ask. A commit is an assertion of authorship, and the log is the evidence base for the AI-use section of `review-book` - a history the machine writes about itself is self-reporting.
 
-**Never stage what the message does not describe.** This is the rule that protects the workflow, and it applies to you as much as to the tool. `review-revision` compares against the commit you made before rewriting; a `git add -A` in the middle of a rewrite sweeps half the new chapter into that baseline, and the comparison then reports on the remainder as though the rest had never been done. Nothing errors - a smaller diff is a valid diff - so the report comes back thin and reads as *I did less than I thought* rather than *the tool measured the wrong thing*. Since `review-revision` writes the revision log, and the log is what `consolidate-style` and `define-persona` learn from, the mistake compounds quietly. `commit` checks for that state and warns before committing.
+**Never stage what the message does not describe.** This is the rule that protects the workflow, and it applies to you as much as to the tool. `review-revision` compares against the commit you made before rewriting; a `git add -A` in the middle of a rewrite sweeps half the new chapter into that baseline, and the comparison then reports on the remainder as though the rest had never been done. Nothing errors - a smaller diff is a valid diff - so the report comes back thin and reads as *I did less than I thought* rather than *the tool measured the wrong thing*. Since `review-revision` writes the revision log, and the log is what `consolidate-style` learns from, the mistake compounds quietly. `commit` checks for that state and warns before committing.
 
 **Two conventions, one boundary.** A book repository is cloned from p10t, so it inherits p10t's own commits, which use Conventional Commits - p10t is software, with SemVer and a changelog. Commits before `init-project` belong to p10t; commits after it belong to the book. `docs` and `chore` mean the same thing in both, so the overlap is harmless.
 
@@ -472,18 +511,19 @@ Dependencies, configuration, profiles, and the template escape hatch: **[`docs/e
 A system made entirely of markdown has no compiler. A skill naming a template that was renamed, a frontmatter name that drifted from its directory, a skill count in the README that nobody updated - none of these fail loudly. They produce an agent that reads a file which is not there and carries on.
 
 ```sh
-scripts/validate      # five structural checks, no dependencies, one second
+scripts/validate      # six structural checks, no dependencies, one second
 ```
 
 | Check | Catches |
 |---|---|
 | frontmatter | a skill whose `name:` no longer matches its directory, or has no description |
-| counts | prose saying "nineteen skills" when there are twenty-three |
+| counts | prose saying "nineteen skills" when there are twenty-one |
 | paths | a machinery path named in the docs that does not exist |
 | skill-refs | a slash-command trigger, or a relationship table, naming an unimplemented skill |
 | placeholders | `{blanks}` left in config after `init-project` |
+| shared | a reference file two self-contained skills carry (`piece.md`) that differs between the copies |
 
-Paths under `manuscript/` and `translations/` are yours and are never checked; a changelog may name paths that were correctly removed; a check that does not apply to the repository's state is **skipped with a reason**, and a skip is never a failure.
+Paths under `manuscript/` and `translations/` are yours and are never checked; `paused/` is dormant and never checked; a changelog may name paths that were correctly removed; a check that does not apply to the repository's state is **skipped with a reason**, and a skip is never a failure.
 
 `.github/workflows/ci.yml` runs `validate` plus the test suite on Python 3.9, 3.11 and 3.13. It installs pandoc, because the exporter's end-to-end tests are guarded by `skipUnless(pandoc)` and would otherwise skip while the suite still reported OK - and it then **fails if any test skipped at all**, so coverage cannot erode quietly behind a green tick.
 
@@ -496,17 +536,18 @@ There is nothing to deploy - p10t is a repository you copy - so `release.yml` is
 1. **Copy this repository** into the book folder.
 2. **Run `init-project`** - a seven-question interview configures `project.yaml` (including your output language), resets the project-specific files, and routes you to the right starting sequence. It never resets an active project and never wipes leftover content silently.
 3. **Place your manuscript** in `manuscript/`, markdown, one file per chapter (or point `init-project` at an existing folder).
-4. **Run `define-persona`.** If you have earlier writing produced without AI assistance, point to it - it is the most valuable corpus available.
-5. **Fill `references.md`** with the authors informing this book's voice.
-6. **Run `critique-chapter`, then `analyze-chapter`,** on the first chapter and start the cycle.
+4. **Run `critique-chapter`, then `analyze-chapter`,** on the chapter you consider most *yours*, and start the cycle.
+5. **Rule on every item.** The constructions you defend become the first entries in `persona.md`; after three or four revised chapters, `consolidate-style` turns the patterns into rules.
 
-> **Tip:** begin with the chapter you consider most *yours*. It establishes the baseline for what is voice and what is noise - and becomes the tonal model for the rest.
+> **Tip:** the chapter most *yours* establishes the baseline for what is voice and what is noise. `persona.md` starts empty on purpose - it is built from your decisions, not from a questionnaire.
+
+**Evaluating short texts instead of a book?** Skip all of the above. `critique-text` and `analyze-text` run on any file or pasted text, with no initialization.
 
 ---
 
 ## Roadmap
 
-All twenty-three skills described above are implemented. What is not yet built:
+All twenty-one skills described above are implemented. What is not yet built, or is paused:
 
 **Language coverage.** Detection signals are calibrated for `[pt-BR]` and `[en]`. Other languages inherit the definitions, ceilings, and treatments, but their signals need adapting - `[es]` and `[fr]` sections are the next addition. This is `framework.md`, which reads the *source* language; a target edition uses its own watchlist, written per language by `define-localization`.
 
@@ -516,7 +557,11 @@ All twenty-three skills described above are implemented. What is not yet built:
 
 **A field-tested craft critique.** `critique-chapter` and the 11 categories in `craft.md` are designed but have not yet run on a real manuscript. The first critiques are expected to move the signals, the reader-effect list, and where the line between *break* and *friction* falls. There is no worked example in `examples/` yet, deliberately: the samples there come from real sessions, and a constructed critique presented beside them would not be.
 
-**Craft in the generation layer.** `draft-scene`, `expand-beat`, `revise-passage` and `outline-chapter` do not yet load `craft.md`. Preventing beats fixing, so they should - after the critique has been calibrated on real chapters, not before.
+**A calibration corpus for short texts.** `critique-text` and `analyze-text` are designed, not measured. The next step is twenty to thirty real short texts in `[pt-BR]` and `[en]` - written by hand, generated, and generated then edited - run through both skills before any threshold in `markers.md` is treated as more than a first guess. Until then the *noticed at* thresholds and the category list will move.
+
+**Deterministic counts for the mechanical categories.** `scripts/wordcount` made the denominator one number. The numerator is still counted by the model in every category, including the ones a script could count exactly - dashes, single-line endings, negation lists, the same sentence in two chapters. Moving those into `scripts/` is what would make "the same figure next week" true category by category.
+
+**The generation layer, paused.** `define-persona`, `define-references`, `draft-scene` and `expand-beat` are in `paused/`. Resuming them is conditional on the critique instruments being calibrated on real texts, so that generation can load `craft.md` and `writing.md` as constraints - preventing beats fixing, but only once the fixing is known to be right.
 
 **An `export-manuscript` skill.** `scripts/export` already does the work (see below); a skill would read its refusals aloud and offer to fix them. Deferred until the script has been used on a real submission.
 

@@ -5,13 +5,13 @@ description: Mines the accumulated decision history — R annotations, revision 
 
 # Skill: consolidate-style
 
-**What it does.** Periodically reads the accumulated decision history — `R:` annotations, revision log, the author's own rewrites — finds patterns, and proposes evidence-backed updates to `.project/config/persona.md`. The engine behind `define-persona`'s update mode: this skill builds the diff; that one applies it through conversation.
+**What it does.** Periodically reads the accumulated decision history — `R:` annotations, revision log, the author's own rewrites — finds patterns, and proposes evidence-backed updates to `.project/config/persona.md`. **The only skill that writes the persona**: it builds the diff, the author rules on every line, and it applies what was approved.
 
 **Triggers**
 - "consolidate the style"
 - "/consolidate-style"
 - "what has the system learned about my voice?"
-- Suggested automatically after every 3–5 chapters revised
+- Suggested by `review-revision` when 3 or more revisions have been logged since the last consolidation
 - Equivalent phrasing in the project's output language
 
 **Input.** None required; optionally a scope (since last consolidation — the default).
@@ -28,7 +28,7 @@ description: Mines the accumulated decision history — R annotations, revision 
 
 The persona must not chase every decision — a single "kept it" may be situational, a single rewrite may be mood. This skill's value is the **threshold**: it only proposes what the evidence supports, and it shows the evidence.
 
-Every proposed change carries its receipts: the decisions, chapters, and quotes that back it. A persona built on receipts is one the author trusts — and one `draft-scene` can bet on.
+Every proposed change carries its receipts: the decisions, chapters, and quotes that back it. A persona built on receipts is one the author trusts — and one the analysis can defer to without second-guessing.
 
 ---
 
@@ -36,17 +36,17 @@ Every proposed change carries its receipts: the decisions, chapters, and quotes 
 
 ### Step 1 — Load context
 
-1. `.project/config/project.yaml` — output language
-2. `.project/config/persona.md` — current state, including its changelog (what was already consolidated)
+1. `.project/config/project.yaml` — output language, `paths.analyses`
+2. `.project/config/persona.md` — current state, including its changelog (what was already consolidated). **Version 0 (empty) is a normal starting state, not an error**: there is no changelog to read, every pattern found is new, and the first consolidation builds the file's sections from the template in `.project/templates/persona-template.md`
 3. `.project/reports/revision-log.md` — the decision history
-4. All `_analysis.md` and `_critique.md` files with `R:` annotations since the last consolidation — searched **recursively**, since `chapter` layout nests them one level down
+4. All `_analysis.md` and `_critique.md` files with `R:` annotations since the last consolidation — located through `paths.analyses` and `paths.layout` (see `.project/templates/layout.md`), never by searching the whole repository, which would also find the test fixtures
 5. Revised chapters vs. their pre-revision analyses — **the author's own rewrites are the richest data**
 
 ### Step 2 — Mine five pattern types
 
 **a) Defended constructions.** The same construction type kept under analysis fire in 3+ chapters → candidate for "Personal signatures". *(Example: antithesis kept specifically at turning points, cut elsewhere — the pattern includes the context.)*
 
-**b) Substitution habits.** When the author rewrites, what do they consistently do? Replace X-type words with Y-type; shorten; convert named emotion to gesture in their own way. These are the most generative findings — they teach `draft-scene` and `revise-passage` what the author would do.
+**b) Substitution habits.** When the author rewrites, what do they consistently do? Replace X-type words with Y-type; shorten; convert named emotion to gesture in their own way. These are the most generative findings — they teach `revise-passage` what the author would do, and they tell the analysis which suggestions the author will never take.
 
 **c) Rejection patterns.** Suggestions consistently refused (3+): the analysis is misfiring somewhere → propose raising that category's `/1k` ceiling, or adding an exception note. Check the revision-log densities first: if the chapters landed under the total ceiling anyway, the refusals are evidence the default was wrong for this book, not that the author is over-attached.
 
@@ -92,7 +92,7 @@ _Scope: chapters {X–Y}, {N} decisions reviewed_
 
 ### Step 5 — Apply after ruling
 
-The author approves, strikes, or amends. Apply the approved diff to `persona.md`, bump the version, write the changelog entry with the evidence scope. Report which skills benefit immediately (`analyze-chapter` stops flagging X; `critique-chapter` stops flagging Z; `draft-scene` gains Y).
+The author approves, strikes, or amends. Apply the approved diff to `persona.md`, bump the version, write the changelog entry with the evidence scope. Report which skills benefit immediately (`analyze-chapter` stops flagging X; `critique-chapter` stops flagging Z; `revise-passage` gains Y).
 
 ---
 
@@ -112,7 +112,7 @@ The author approves, strikes, or amends. Apply the approved diff to `persona.md`
 
 ## Cadence
 
-Every 3–5 revised chapters, or at each Act boundary. Late consolidation loses compounding: every chapter drafted with a stale persona costs curation effort the update would have saved.
+Every 3–5 revised chapters, or at each Act boundary. Late consolidation loses compounding: every chapter analyzed against a stale persona re-flags constructions the author already defended, and the author pays for it in curation time.
 
 ---
 
@@ -120,8 +120,8 @@ Every 3–5 revised chapters, or at each Act boundary. Late consolidation loses 
 
 | Skill | Relationship |
 |---|---|
-| `define-persona` | This builds the update diff; that applies it in conversation |
 | `review-revision` | Primary producer of the decision data |
 | `critique-chapter` | Its rejected findings are the evidence for declared craft choices |
 | `update-preserve-list` | Sibling harvester — phrases there, constructions here |
-| `draft-scene` / `revise-passage` | Chief beneficiaries: sharper persona, higher survival rate |
+| `analyze-chapter` / `critique-chapter` | Chief beneficiaries: fewer flags on what the author has already defended |
+| `revise-passage` | Rewrites in the voice the persona records |

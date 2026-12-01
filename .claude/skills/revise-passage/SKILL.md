@@ -5,7 +5,7 @@ description: Surgically rewrites a specific passage applying the full project ch
 
 # Skill: revise-passage
 
-**What it does.** Rewrites a specific passage of existing text applying the full project checklist — persona, framework, world guards, character voices. Sibling of `draft-scene`: same context load, applied to existing prose instead of a blank page.
+**What it does.** Rewrites a specific passage of existing text applying the full project checklist — persona, framework, world guards, character voices. It works on prose that already exists and that the author points at; it never writes new material.
 
 **Triggers**
 - "revise this passage: {...}"
@@ -36,16 +36,17 @@ The rule: **every word of the original that can stay, stays.** The revision touc
 
 ### Step 1 — Load context
 
-Same load as `draft-scene`, scoped to the passage:
+The full project context, scoped to the passage:
 
 1. `.project/config/project.yaml` — output language
-2. `.project/config/persona.md` — voice, signatures, ceilings, model passages
+2. `.project/config/persona.md` — voice, signatures, ceilings, model passages. Empty (version 0) is a valid state: say that the rewrite leans on the surrounding prose for voice, and lean on it
 3. `.project/templates/framework.md` — the 14 categories
-4. `.project/reports/preserve-list.md` — if the passage contains a thesis phrase, it is untouchable
-5. `.project/reports/recurrences.md` — the revision must not introduce a blocked phrase
-6. Character sheets for anyone speaking in the passage
-7. `.project/knowledge/worldbuilding.md` — guards, if the passage touches rules
-8. Surrounding text — at least the paragraph before and after, for seam quality
+4. `.project/config/style-guide.md` — the project's hard rules and ceiling overrides
+5. `.project/reports/preserve-list.md` — if the passage contains a thesis phrase, it is untouchable
+6. `.project/reports/recurrences.md` — the revision must not introduce a blocked phrase
+7. Character sheets for anyone speaking in the passage
+8. `.project/knowledge/worldbuilding.md` — guards, if the passage touches rules
+9. Surrounding text — at least the paragraph before and after, for seam quality
 
 ### Step 2 — Diagnose before cutting
 
@@ -107,7 +108,6 @@ The author may take the revision whole, take pieces, or counter-propose. Their c
 
 | Skill | Relationship |
 |---|---|
-| `draft-scene` | Sibling — same context, blank page vs. existing text |
 | `analyze-chapter` | Its findings often feed passages here |
 | `critique-chapter` | Its sentence-level findings route here |
 | `review-revision` | Evaluates the author's own revisions; this one proposes revisions |

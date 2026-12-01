@@ -6,7 +6,7 @@ _Version 0 — no revisions recorded_
 
 Decision history across revisions. Written by the `review-revision` skill at the end of every session — **an entry is mandatory, not optional.**
 
-This log is the primary source for `consolidate-style` (which mines it for persona patterns), `update-preserve-list` (confirmed-signature entries), and `define-persona` in update mode. It is also the evidence trail for how much of the book passed through human judgement, and the raw material for the AI-use declaration.
+This log is the primary source for `consolidate-style` (which mines it for persona patterns) and `update-preserve-list` (confirmed-signature entries). It is also the evidence trail for how much of the book passed through human judgement, and the raw material for the AI-use declaration.
 
 A session that skips its entry is a set of decisions that never reaches the persona. The learning loop stops compounding silently.
 

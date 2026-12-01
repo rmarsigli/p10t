@@ -19,7 +19,7 @@ All generated content — analyses, reports, drafts, feedback — must be writte
 
 Two roots, one job each:
 
-- **`.claude/skills/`** — what the system **does**. Twenty-three skills, auto-discovered by Claude Code. Generic: identical across all books.
+- **`.claude/skills/`** — what the system **does**. Twenty-one skills, auto-discovered by Claude Code. Generic: identical across all books. Two of them — `critique-text` and `analyze-text` — are self-contained and work on any short text with no `.project/` at all (see **Pieces** below).
 - **`.project/`** — what the system **knows**. Config (persona, references, style guide), knowledge (world, characters, timeline), reports (analyses, critiques, preserve list, recurrence map), templates. Book-specific.
 
 Skills read from and write to `.project/`; the manuscript lives in `manuscript/`.
@@ -35,14 +35,10 @@ Full directory tree: see the **Structure** section of the p10t [README](https://
 | **analyze-chapter** | "analyze chapter X", "check chapter X for AI tics" |
 | **scan-recurrences** | "find duplications", "what repeats across chapters" |
 | **review-revision** | "check my notes and chapter X", "review my revision" |
-| **define-persona** | "define my persona", "let's work on the voice" |
-| **define-references** | "define the references", "add {author} as a reference" |
 | **build-worldbuilding** | "build the worldbuilding", "extract the world rules" |
 | **create-character** | "create/extract/develop {character}" |
 | **outline-chapter** | "outline chapter X" |
-| **draft-scene** | "draft scene N of chapter X" |
 | **revise-passage** | "revise this passage", "rework this dialogue" |
-| **expand-beat** | "expand this beat", "turn this note into a scene" |
 | **restructure-chapter** | "restructure chapter X", "this chapter's problem isn't the sentences" |
 | **review-book** | "review the book", "run the full report" |
 | **check-consistency** | "check consistency", "does chapter X contradict anything" |
@@ -52,9 +48,13 @@ Full directory tree: see the **Structure** section of the p10t [README](https://
 | **define-localization** | "set up the English translation", "add {language} as a target" |
 | **translate-chapter** | "translate chapter X to {language}" |
 | **review-translation** | "review the {language} translation of chapter X" |
+| **critique-text** | "critique this post/article/newsletter", "does this text work" |
+| **analyze-text** | "check this post for AI marks", "does this sound like AI" |
 | **commit** | "commit", "commit this chapter" — **only when the author asks; no skill may invoke it** |
 
 Users may invoke skills in the output language — match by intent, not exact wording. In environments without skill auto-discovery, read the matching `.claude/skills/<name>/SKILL.md` and follow it literally.
+
+**Paused:** `define-persona`, `define-references`, `draft-scene` and `expand-beat` live in `paused/`, outside discovery. Never run them, and never suggest them, unless the author resumes one — see `paused/README.md`. `persona.md` stays and fills from the author's `R:` rulings via `review-revision` and `consolidate-style`.
 
 ## Standard workflow
 
@@ -71,6 +71,15 @@ Craft before markers: when the critique routes a chapter to `restructure-chapter
 
 At the end of each Act: `scan-recurrences`, `check-consistency`, `check-arc`, `critique-chapter` over the Act (for the cross-chapter synthesis), and optionally `review-book`.
 
+## Pieces
+
+Short texts — articles, posts, newsletters, tutorials, copy, emails — are **pieces**, not chapters. They are handled by `critique-text` and `analyze-text`, and neither reads or needs `.project/`:
+
+- `critique-text` judges whether the piece does what it sets out to do, across 13 categories in `.claude/skills/critique-text/writing.md`
+- `analyze-text` describes the marks of generation in it, from `.claude/skills/analyze-text/markers.md` — and **never states who wrote it or a probability of AI use**
+
+Both judge against the piece's **contract** — type, purpose, audience, channel, and a `keep` list — written as frontmatter or inferred and confirmed with the author: `piece.md`, one identical copy in each skill directory (`scripts/validate` fails when they drift). Reports land beside the piece as `{piece}_critique.md` and `{piece}_analysis.md`; a folder of pieces is a collection and gets `_collection_*.md` as well. Word counts: `scripts/wordcount --piece`.
+
 ## Commits
 
 Book repositories use p10t's own commit convention — `type(scope)!: subject`, one line, in English, with ten types across four families. It is documented in the **Commits** section of the p10t [README](https://github.com/rmarsigli/p10t#commits), which is the canonical version.
@@ -83,7 +92,9 @@ Three rules bind every skill:
 
 ## Density
 
-Measured in **occurrences per 1,000 words**, one decimal. Same unit everywhere: per-chapter analyses, revision before/after, generation budgets, whole-book aggregates.
+Measured in **occurrences per 1,000 words**, one decimal. Same unit everywhere: per-chapter analyses, revision before/after, whole-book aggregates, and pieces or collections of 1,000 words or more.
+
+**Word counts come from `scripts/wordcount`, never from counting by eye** — the same count the exporter and `scene-budget` use (`scripts/p10t_text/words.py`). A density divided by a different count compares nothing.
 
 Counting rules and default ceilings: `.project/templates/framework.md`. Project overrides: `.project/config/style-guide.md`. Whole-chapter total: `.project/config/project.yaml → ai.density_ceiling_total`. Categories 8, 9, and 13 carry their own units — never force them into per-1k.
 

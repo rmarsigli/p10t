@@ -8,7 +8,7 @@ a frontmatter name that drifted from its directory, a count in the README
 that nobody updated when a skill was added — none of these fail loudly. They
 produce an agent that reads a file that is not there and continues anyway.
 
-This is the cheap insurance: five checks, no dependencies, one second.
+This is the cheap insurance: six checks, no dependencies, one second.
 
 Exit status is 0 when every check passes, 1 otherwise. Checks that do not
 apply to the repository's current state are skipped with a reason, and a
@@ -60,6 +60,11 @@ def markdown_files(root):
             continue
         # Working notes from the design process are not part of the system.
         if parts[:2] == ("docs", "superpowers"):
+            continue
+        # Paused skills are kept for resumption, not run. Their triggers and
+        # relationship tables name each other and skills that moved on, and
+        # checking them would fail the active system for a dormant one.
+        if parts[:1] == ("paused",):
             continue
         yield rel, path
 
@@ -276,12 +281,43 @@ def check_placeholders(root, report):
                 )
 
 
+# ── check 6 ────────────────────────────────────────────────────────────────
+
+def check_shared(root, report):
+    """A reference file carried by several skills is the same in all of them.
+
+    Self-contained skills keep their references in their own directory, so a
+    skill can be copied or installed alone. The price is that a file two
+    skills share exists twice — and two copies drift. Any non-SKILL.md file
+    whose name appears in more than one skill directory must be identical.
+    """
+    names = skill_names(root)
+    copies = {}
+    for name in names:
+        for path in sorted((root / SKILLS_DIR / name).rglob("*")):
+            if path.is_file() and path.name != "SKILL.md":
+                rel = path.relative_to(root / SKILLS_DIR / name)
+                copies.setdefault(str(rel), []).append(path)
+    shared = {rel: paths for rel, paths in copies.items() if len(paths) > 1}
+    if not shared:
+        report.skip("shared", "no reference file is carried by more than one skill")
+        return
+    for rel, paths in sorted(shared.items()):
+        first = paths[0].read_bytes()
+        differ = [p for p in paths[1:] if p.read_bytes() != first]
+        if differ:
+            owners = ", ".join(p.relative_to(root / SKILLS_DIR).parts[0]
+                               for p in paths)
+            report.fail("shared", f"{rel} differs between skills: {owners}")
+
+
 CHECKS = (
     ("frontmatter", check_frontmatter),
     ("counts", check_counts),
     ("paths", check_paths),
     ("skill-refs", check_skill_refs),
     ("placeholders", check_placeholders),
+    ("shared", check_shared),
 )
 
 

@@ -189,7 +189,6 @@ Present the sheet. Then run the test: draft one short sample exchange between th
 
 | Skill | How it uses character sheets |
 |---|---|
-| `draft-scene` | Loads the sheets of everyone in the scene — Voice and engine especially |
 | `check-consistency` | Compares chapters against Consistency rules |
 | `check-arc` | Reads Arc sections across the cast |
 | `build-worldbuilding` | Characters' knowledge states are part of the world's rule distribution |
