@@ -36,8 +36,8 @@ Instructions are in English. **Signals appear in the text's language**, because 
 
 **Occurrences** follow the rules of `framework.md`:
 
-1. **One occurrence = one instance of the pattern**, not one word. *"Sem filtro. Sem roteiro. Sem medo."* is one negation list.
-2. **An instance belongs to one category only** — its dominant one. State the call when it is close. When an instance fits two categories, decide by **position first, then function**: in the first line it is S1, in the last paragraph S2; a line that closes a paragraph as its moral is 5; a claim of scale inside a sentence is S7. A signal is listed under one category only, so the list itself never forces a double count.
+1. **One occurrence = one instance of the pattern**, not one word. *"Sem filtro. Sem roteiro. Sem medo."* is one negation list. Two **different** constructions in one sentence — a closing formula introducing a reflexive balance — are two instances; rule 2 is for **one** construction that fits two categories.
+2. **An instance belongs to one category only** — its dominant one. State the call when it is close. When an instance fits two categories, decide by **position first, then function**: in the opening it is S1, in the close S2; a line that closes a paragraph as its moral is 5; a claim of scale inside a sentence is S7. A signal is listed under one category only, so the list itself never forces a double count.
 3. **What the piece contract keeps is never counted** (`piece.md → keep`).
 4. **What the piece's profile requires is never counted** (`piece.md → Profiles`): numbered steps in a tutorial, line breaks in a post, a call to action in copy. Only the *stock wording* of a required move can be a marker — a call to respond is required in a post; *"E você, o que acha? Comenta aí!"* word for word, the same as ten thousand others, is the marker.
 5. **Shape findings are counted beside phrase findings, never instead of them.** S3 (template), S5 (staircase) and S6 (saturation) describe the shape of the whole piece or of a sequence; each counts **once** per piece or sequence, and the phrases inside it still count in their own categories. Report the two kinds as separate totals — *N phrase markers noticed, M shape findings* — never as one number.
@@ -56,7 +56,7 @@ Below a thousand words a rate is noise. What a short piece has instead is **wher
 | Position | Is |
 |---|---|
 | **opening** | the first line of prose after the frontmatter — in a post, what shows before "see more" |
-| **close** | the last paragraph of prose, ignoring a trailing block of hashtags, links or signature |
+| **close** | the last paragraph of prose, ignoring a trailing block of hashtags, links or signature — **and the paragraph before it** when the last one is only a question or a call to respond, since that is where the piece actually concludes |
 | **body** | everything between |
 
 **A threshold of *density*** (categories 2, 3, 8) means: noticed only once a density can be reported, at 1,000 words or more. Below that, an occurrence in the opening or the close is noticed; any other is reported *below notice*.
@@ -255,5 +255,5 @@ There is no verdict on authorship and no score. The report ends with priorities,
 1. **Recurrences across a collection**
 2. **Markers in the opening and the close** (S1, S2, and any other category sitting there)
 3. **Template structure** (S3) — usually not a sentence problem; route to `critique-text`
-4. **Categories at or above their *noticed at* threshold**, most occurrences first
+4. **Categories at or above their *noticed at* threshold**, most occurrences first; ties in the order of the category table
 5. Everything present but below notice — listed, not prioritized
