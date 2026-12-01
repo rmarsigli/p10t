@@ -1,11 +1,11 @@
 ---
 name: outline-chapter
-description: Builds a chapter's structure before any prose exists — obligations (debt to pay, seeds to plant, protections that must NOT happen) and scene contracts with purpose, conflict, and turn. The validated outline is the contract draft-scene executes against. Use when the user asks to outline a chapter or structure the next chapter.
+description: Builds a chapter's structure before any prose exists — obligations (debt to pay, seeds to plant, protections that must NOT happen) and scene contracts with purpose, conflict, and turn. The validated outline is the contract the author writes the chapter against. Use when the user asks to outline a chapter or structure the next chapter.
 ---
 
 # Skill: outline-chapter
 
-**What it does.** Builds the structure of a chapter before any prose exists: beats, scenes, obligations, and constraints. The outline is the **contract** that `draft-scene` executes against.
+**What it does.** Builds the structure of a chapter before any prose exists: beats, scenes, obligations, and constraints. The outline is the **contract** the author writes the chapter against — and the reference `critique-chapter` and `check-arc` compare the page with afterwards.
 
 **Triggers**
 - "outline chapter X.Y"
@@ -62,7 +62,7 @@ Ask what they know, however vague: "the chapter where the merchant admits it" is
 
 **Planting.** Ask what later chapters (if known) will need to have been established. A reveal only lands if planted at least once before.
 
-**Protection.** From `worldbuilding.md`'s deliberately-unexplained list and the characters' knowledge states: what must this chapter *not* reveal, resolve, or let a character know too early? Write these as explicit constraints — they are `draft-scene`'s guardrails.
+**Protection.** From `worldbuilding.md`'s deliberately-unexplained list and the characters' knowledge states: what must this chapter *not* reveal, resolve, or let a character know too early? Write these as explicit constraints — they are the chapter's guardrails, whoever writes it.
 
 ### Step 4 — Break into scenes
 
@@ -71,7 +71,7 @@ For each scene, five fields:
 - **Purpose** — the one obligation this scene serves. A scene serving no obligation gets cut or merged.
 - **Conflict** — what resists. A scene where nothing resists is a transition; make it short or absorb it.
 - **Turn** — what is different when the scene ends. If nothing changed, the scene has no exit.
-- **On stage** — who is present; which character sheets `draft-scene` must load.
+- **On stage** — who is present; which character sheets the writer should have open.
 - **Length signal** — rough weight (brief / standard / extended) so pacing is decided here, not improvised during drafting.
 
 ### Step 5 — Check the shape
@@ -92,7 +92,7 @@ Present the outline as a proposal. The author cuts, reorders, overrides. Only th
 
 **Beat inflation.** Not every chapter needs five scenes. A single-scene chapter with one strong turn is a legitimate shape.
 
-**Ignoring the protection list.** The most expensive failure: an outline that lets a scene casually resolve a mystery the book needs closed. Protection constraints are non-negotiable inputs to `draft-scene`.
+**Ignoring the protection list.** The most expensive failure: an outline that lets a scene casually resolve a mystery the book needs closed. Protection constraints are non-negotiable inputs to the writing.
 
 **Outlining past the author.** If the author says "I don't know yet what happens after the door opens" — stop there. An honest partial outline beats a complete invented one.
 
@@ -102,7 +102,6 @@ Present the outline as a proposal. The author cuts, reorders, overrides. Only th
 
 | Skill | Relationship |
 |---|---|
-| `draft-scene` | Executes this contract, scene by scene |
 | `check-arc` | Reads outlines to see intended trajectory vs. delivered |
 | `check-consistency` | Protection constraints come from its same sources |
 | `restructure-chapter` | Same obligations model, applied backwards to a chapter that already exists |

@@ -139,7 +139,7 @@ Then name what is still blocking, from the source's own open questions: every gl
 |---|---|
 | `translate-chapter` | Refuses to run without a complete contract; consults it for every conflict |
 | `review-translation` | Runs its tic pass against this file's watchlist, not against `framework.md` |
-| `define-persona` | Source of the signatures being classified. **Never modified by this skill** |
+| `consolidate-style` | Maintains the persona signatures being classified. `persona.md` is **never modified by this skill** |
 | `consolidate-style` | When it adds a signature to `persona.md`, that signature has no verdict yet — this skill runs again |
 
 ---

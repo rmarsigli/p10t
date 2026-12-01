@@ -114,5 +114,4 @@ After each Act's revisions are done, or whenever `review-revision` sessions have
 |---|---|
 | `review-revision` | Produces the decisions this skill harvests |
 | `analyze-chapter` | Consumes the list this skill maintains |
-| `consolidate-style` | Sibling harvester — it collects constructions, this collects phrases |
-| `define-persona` | Receives the routed construction candidates |
+| `consolidate-style` | Sibling harvester — it collects constructions, this collects phrases. Receives the routed construction candidates |

@@ -132,7 +132,7 @@ Ceilings are in **occurrences per 1,000 words** — the same unit `analyze-chapt
 
 ## 8. Model passages
 
-Excerpts of the author's own writing at its best. `draft-scene` uses these as primary tonal reference.
+Excerpts of the author's own writing at its best — the tonal reference for `revise-passage`, and the yardstick `consolidate-style` measures new candidates against.
 
 ### {Passage name} — {location}
 > {1-3 paragraph quote}
@@ -171,10 +171,10 @@ Excerpts of the author's own writing with high tic density.
 
 ## Filling notes
 
-**Sections 8 and 9 matter most** for generation. A model and an anti-model teach more than any abstract description.
+**Sections 3 and 6 matter most** for evaluation: signatures stop `analyze-chapter` from flagging the author's own constructions, and declared choices stop `critique-chapter` from flagging a deliberate pace. Sections 8 and 9 matter most for any rewrite: a model and an anti-model teach more than any abstract description.
 
 **Separate author from narrator.** If a signature belongs to this book's narrator rather than the author in general, record it in section 10.
 
 **Always version.** Voice evolves. The changelog matters.
 
-**Never hand over a blank form.** The `define-persona` skill fills it with hypotheses extracted from the corpus and the author corrects. An empty questionnaire wastes the author's time.
+**Never hand over a blank form.** The file fills from evidence — `R:` answers routed by `review-revision`, patterns promoted by `consolidate-style`, entries the author adds by hand. An empty questionnaire wastes the author's time; an empty file that grows from real decisions does not.

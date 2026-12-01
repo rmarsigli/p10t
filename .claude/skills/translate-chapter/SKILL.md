@@ -5,7 +5,7 @@ description: Produces one chapter of a target-language edition by transcreation 
 
 # Skill: translate-chapter
 
-**What it does.** Translates one chapter into a target-language edition, obeying `translations/{locale}/localization.md`. **Context-expensive by design**, for the same reason as `draft-scene`: prose born inside the voice, not prose cleaned afterwards.
+**What it does.** Translates one chapter into a target-language edition, obeying `translations/{locale}/localization.md`. **Context-expensive by design**: prose born inside the voice, not prose cleaned afterwards.
 
 **Triggers**
 - "translate chapter 01.03 to English"

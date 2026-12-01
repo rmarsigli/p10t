@@ -100,7 +100,7 @@ For a scene scope, read the **whole chapter**, and log the target scene in detai
 
 ### Step 3 — Map the scenes
 
-For each scene, from the prose: one-line description, **word count**, share of the chapter, conflict, turn. Then **name the load-bearing scene** — the one where the chapter turns. If none turns, record it: that is the deciding finding.
+For each scene, from the prose: one-line description, **word count** (`scripts/scene-budget` gives it per scene when the chapter carries scene headers; otherwise pipe each scene's lines into `scripts/wordcount -`, e.g. `sed -n '12,40p' <chapter> | scripts/wordcount -`), share of the chapter, conflict, turn. Then **name the load-bearing scene** — the one where the chapter turns. If none turns, record it: that is the deciding finding.
 
 **Count, never estimate.** The scene map is the only numeric evidence the critique has, and pacing findings cite it. Count words the same way `analyze-chapter` does: prose including dialogue, excluding title, epigraphs, and scaffolding.
 

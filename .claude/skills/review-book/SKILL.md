@@ -108,4 +108,3 @@ Run at the end of each Act, not only at the end of the manuscript. Structural pr
 | `check-consistency` / `check-arc` | Narrower structural instruments; their findings feed section 1 |
 | `restructure-chapter` | Where section 1's chapter-level findings become an actionable plan |
 | `revision-log.md` | Supplies the trajectory data for section 3.6 — the report's strongest evidence |
-| `define-references` | Supplies comparable-title grounding |

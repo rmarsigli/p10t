@@ -176,7 +176,6 @@ Fill `worldbuilding.md`. Present it and ask: *"What is wrong? What is missing th
 |---|---|
 | `check-consistency` | Primary source of truth. Compares chapters against the rules |
 | `create-character` | Characters exist inside these constraints |
-| `draft-scene` | Loads relevant rules so generated prose does not violate them |
 | `outline-chapter` | Uses limits to know what a scene can and cannot resolve |
 
 ---

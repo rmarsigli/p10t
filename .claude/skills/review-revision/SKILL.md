@@ -98,7 +98,7 @@ The most common revision error: over-correcting into the opposite flaw.
 Flag it when it happens.
 
 **Axis 4 — Residual density.**
-Re-count the 14 categories on the revised text, using the same counting rules as `analyze-chapter`. **Count the revised chapter's words again** — revision changes length, and reusing the old word count silently distorts the comparison.
+Re-count the 14 categories on the revised text, using the same counting rules as `analyze-chapter`. **Count the revised chapter's words again, with `scripts/wordcount`** — revision changes length, reusing the old word count silently distorts the comparison, and a count made by eye is not the count the "before" figure was made with.
 
 Report per category and for the chapter: `before → after`, both in `/1k`, plus which categories are still over ceiling. This before/after pair is the evidence base for `review-book`'s trajectory section and for the project's AI-use declaration, so it has to be counted rather than estimated.
 
@@ -123,6 +123,8 @@ If the author left questions in the annotations, **answer each in its own sectio
 When the author rejected something as a personal signature, **ask** whether to add it to `persona.md`. When they rejected a craft finding as a choice ("this narrator always reports what she perceives"), ask whether it belongs in `persona.md` §6 as a declared choice. When they marked a phrase as thesis, suggest `preserve-list.md`.
 
 Never do this automatically. The author decides what becomes a rule.
+
+Then count the entries in `revision-log.md` dated after the last entry in `persona.md`'s changelog (or all of them, while the persona is still version 0). **At three or more, suggest running `consolidate-style`**, and say how many revisions it would read. That suggestion is the trigger `consolidate-style` relies on; it is one line, and it is never skipped.
 
 ### Step 7 — Structure the response
 
@@ -167,7 +169,7 @@ Never do this automatically. The author decides what becomes a rule.
 
 7. **Count density honestly.** Re-count; do not estimate, and never round in the improvement's favour. A revision that moved 6,8 → 6,1 is a revision that moved 6,8 → 6,1.
 
-8. **Always write the log entry.** It is not optional and not a formality: `consolidate-style`, `update-preserve-list`, and `define-persona`'s update mode all read `revision-log.md` as their primary source. A skipped entry is a decision that never reaches the persona — the learning loop silently stops compounding.
+8. **Always write the log entry.** It is not optional and not a formality: `consolidate-style` and `update-preserve-list` both read `revision-log.md` as their primary source. A skipped entry is a decision that never reaches the persona — the learning loop silently stops compounding.
 
 ---
 
@@ -204,4 +206,4 @@ If more than 50% changed, item-by-item comparison loses meaning. Treat it as new
 **Notes:** {anything worth remembering about this revision}
 ```
 
-This builds the history that `consolidate-style`, `update-preserve-list`, and `define-persona` (update mode) all read. Also update the aggregate summary table at the foot of the log.
+This builds the history that `consolidate-style` and `update-preserve-list` both read. Also update the aggregate summary table at the foot of the log.

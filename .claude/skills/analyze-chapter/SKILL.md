@@ -43,7 +43,7 @@ Read, in this order:
 
 Read it in full. Do not skim, do not summarize mentally — the analysis depends on literal quotation.
 
-**Count the chapter's prose words before analyzing anything** and record the figure in the header. Every density number derives from it, so it must be one number used consistently. Exclude title, epigraphs, and any analysis scaffolding; include dialogue.
+**Count the chapter's prose words before analyzing anything** and record the figure in the header. Every density number derives from it, so it must be one number used consistently. **Run `scripts/wordcount <chapter>` and use its figure — never count by eye.** It applies the rules once and identically every time: dialogue included; title, headings, HTML comment notes, a leading epigraph and bare dialogue dashes excluded. If the script is unavailable, say so in the header and state how the count was made.
 
 ### Step 3 — Sweep by category
 
