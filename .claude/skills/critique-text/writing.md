@@ -34,7 +34,7 @@ Every finding carries five fields. A finding missing one is not finished.
 
 | Field | What it holds |
 |---|---|
-| **Location and quote** | `§n` — the paragraph, counting paragraphs of prose from 1, frontmatter excluded — or the section heading, plus the **literal** text. A long passage: opening + `[...]` + closing |
+| **Location and quote** | `§n` — the paragraph, counting from 1 every block separated by a blank line, frontmatter excluded (a list is one block, a line of hashtags is one block) — or the section heading, plus the **literal** text. A long passage: opening + `[...]` + closing |
 | **Reader effect** | What happens to the reader, from the closed list below |
 | **Mechanism** | Why the text produces that effect — the part that teaches |
 | **Severity** | `break`, `friction`, or `note` |
@@ -71,12 +71,12 @@ Severity belongs to the **effect**, not to the location. The verdict rule is wha
 
 ### Level — where the fix lives
 
-| Level | The fix is… |
-|---|---|
-| **sentence** | rewording inside the passage |
-| **paragraph** | what the paragraph does, or whether it stays |
-| **section** | the order, presence or weight of a section |
-| **piece** | the purpose, the audience, the angle — upstream of every sentence |
+| Level | `[pt-BR]` | The fix is… |
+|---|---|---|
+| **sentence** | *frase* | rewording inside the passage |
+| **paragraph** | *parágrafo* | what the paragraph does, or whether it stays |
+| **section** | *seção* | the order, presence or weight of a section |
+| **piece** | *peça* | the purpose, the audience, the angle — upstream of every sentence |
 
 **The level is often the most useful thing the critique says.** Polishing the sentences of a post whose idea the reader has seen a hundred times is wasted work; "the problem is not the sentences" is a finding in its own right.
 
@@ -290,6 +290,8 @@ Group names in `[pt-BR]`: *Promessa*, *Estrutura*, *Substância*, *Execução*.
 - A superlative a sceptical reader would contest — *"the best"*, *"o único"*
 - Correlation presented as cause
 - An example that does not illustrate the claim it follows
+
+**What counts as a claim to verify:** a statement presented as fact that a reader in the stated audience could doubt — a figure, a cause, a generalization, a comparison, an attributed finding. The writer's own experience stated as such **is** a claim, and its support is *own experience*. An evaluation or a flourish — *"isso muda tudo"*, *"surpreendente"* — is not: it asserts nothing checkable, and belongs to categories 12 or 8.
 
 **Report, never rule.** List the claims a reader would need to verify, mark which have support on the page and which do not. **Never state that a claim is false**, and never fill in a source.
 
