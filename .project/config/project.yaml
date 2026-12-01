@@ -1,6 +1,8 @@
 # Project metadata
 # Fill this in when starting a new project.
 
+p10t: "0.4.0"           # p10t release this book's machinery comes from; scripts/upgrade updates it
+
 # ── LANGUAGE ──
 # System instructions are in English; ALL generated output uses this language.
 language: pt-BR          # pt-BR | en | es | fr | ...

@@ -42,6 +42,21 @@ jobs:
       - name: Tests
         run: python -m unittest discover -s tests
 
+      # A book records the release its machinery came from in project.yaml,
+      # and scripts/upgrade reads that line to know what the book shipped
+      # with. A release whose template carries another version would teach
+      # every book created from it the wrong history.
+      - name: Template version matches the tag
+        env:
+          TAG: ${{ github.event.inputs.tag || github.ref_name }}
+        run: |
+          declared=$(sed -n 's/^p10t: *"\{0,1\}v\{0,1\}\([0-9][^" #]*\)"\{0,1\}.*/\1/p' .project/config/project.yaml | head -1)
+          if [ "v$declared" != "$TAG" ]; then
+            echo "::error::.project/config/project.yaml declares p10t ${declared:-nothing}, the tag is $TAG"
+            exit 1
+          fi
+          echo "template declares $TAG"
+
       # Refuses when the tag has no matching CHANGELOG section, rather than
       # publishing a release with empty notes.
       - name: Extract the release notes

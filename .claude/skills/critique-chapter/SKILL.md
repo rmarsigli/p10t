@@ -67,7 +67,7 @@ Two disciplines follow, and they are the whole difference between this and an op
 - **Scene:** scenes are derived from the prose — the breaks in place, time, or continuous action — **never from `##` headers**, which are optional drafting scaffolding and may be absent, stale, or deliberately missing. If the author's numbering is ambiguous, show the scene map and confirm which scene they mean before critiquing it.
 - **Draft:** the `_draft.md` satellite of the named chapter. If it does not exist, say so and stop.
 
-> **Drafting scaffolding is not prose.** `##` scene headers, HTML comment notes, and budget lines are excluded from word counts. Their **absence is never a finding** — see `manuscript/README.md → Scene headers while drafting`.
+> **Drafting scaffolding is not prose.** `##` scene headers, HTML comment notes, and budget lines are excluded from word counts. Their **absence is never a finding** — see `.project/templates/layout.md → Scene headers while drafting`.
 
 ### Step 1 — Load context
 

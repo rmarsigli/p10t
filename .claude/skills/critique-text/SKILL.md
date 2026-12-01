@@ -60,17 +60,17 @@ Read, from this skill's directory:
 1. **`writing.md`** — the 13 categories, reader effects, severities, levels, verdict rule
 2. **`piece.md`** — the contract fields and the profiles
 
-### Step 2 — Read as the reader
+### Step 2 — Establish the contract
 
-Read the whole piece once, as the reader named in its contract would — or, if there is no contract yet, as the reader the text seems to address. Do not diagnose yet.
-
-Write the **reader's log** as you go: three to eight short lines on where attention rose, where it dropped, what you expected next, where you would have stopped reading. This log is evidence. A log written after the diagnosis is a justification.
-
-### Step 3 — Confirm the contract
-
-Take the contract from the frontmatter. For every missing field, infer it (`piece.md → When fields are missing`), show the inferred contract in one short block, and **ask for confirmation in one message**. Then continue with the confirmed version.
+Take the contract from the frontmatter. For every missing field, skim the piece to infer it (`piece.md → When fields are missing`), show the inferred contract in one short block, and **ask for confirmation in one message**. Then continue with the confirmed version. The contract comes first because the next step reads *as its reader* — a log written for the wrong reader is wrong in every line.
 
 If the purpose cannot be inferred, that is the first finding (category 1) — never invent one.
+
+### Step 3 — Read as the reader
+
+Read the whole piece once, as the reader named in the contract would. Do not diagnose yet.
+
+Write the **reader's log** as you go: three to eight short lines on where attention rose, where it dropped, what you expected next, where you would have stopped reading. This log is evidence. A log written after the diagnosis is a justification.
 
 ### Step 4 — Count what is countable
 
@@ -86,7 +86,7 @@ In group order — promise, structure, substance, execution. For each finding, r
 
 Before recording anything, check the protections (`writing.md → Precedence and protections`): what the contract keeps, what the profile requires, the stated audience. A finding inside a convention must name an effect the convention does not account for.
 
-Marks of generation — opening and closing formulas, template structure, generated register — are not findings here. Name them in one line under **Outside this instrument** and route them to `analyze-text`.
+Marks of generation — opening and closing formulas, template structure, generated register — are never counted here. List them under **Outside this instrument**, one line per mark, routed to `analyze-text`. When a mark also produces a reader effect — a formula opening that loses the reader — the **effect** is a finding in its category, and the two are linked (`writing.md → Boundaries`).
 
 ### Step 6 — Record what works
 
@@ -102,10 +102,12 @@ Then at most **three priorities**, highest level first: a piece-level problem be
 
 Write the critique in this shape:
 
+Translate every heading, label and category name into the report's language — `writing.md` gives the `[pt-BR]` forms. The contract status is one of three: **from the frontmatter** (every field present, nothing asked), **confirmed** (inferred, then confirmed by the author), or **inferred, not confirmed**.
+
 ```markdown
 # Critique — {piece title or file name}
 
-_{date} · {N} words · contract {confirmed | inferred, not confirmed}_
+_{date} · {N} words{ · N sections} · contract {from the frontmatter | confirmed | inferred, not confirmed}_
 
 ## Contract
 - **Type:** {profile} · **Purpose:** {one sentence} · **Audience:** {…} · **Channel:** {…}
@@ -122,17 +124,22 @@ _{date} · {N} words · contract {confirmed | inferred, not confirmed}_
 
 ## Findings
 ### {n}. {category} — {severity} · {level}
-> "{literal quote}"
+> {§n or section} — "{literal quote}"
 
 **Reader:** {effect} · **Mechanism:** {why the text produces it}
 **Treatment:** {what fixing looks like — named, not written}
 
+## Sections
+{only when the piece has sections: one row each — section, words, share of the piece}
+
 ## Claims to verify
+{N} claims a reader would need to verify; {M} supported on the page.
+
 | Claim | Support on the page |
 |---|---|
 
 ## Outside this instrument
-- {one line each, routed}
+- {one line per mark, routed — and the finding it is linked to, if any}
 
 ## Priorities
 1. {…}

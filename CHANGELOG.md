@@ -5,7 +5,26 @@ Format based on [Keep a Changelog](https://keepachangelog.com/); versioning foll
 
 ## [Unreleased]
 
+### Planned
+- A calibration corpus of real short texts in `[pt-BR]` and `[en]` — hand-written, generated, and generated then edited — run through `critique-text` and `analyze-text` before their thresholds are trusted
+- Deterministic counts in `scripts/` for the mechanically countable categories (dashes, single-line endings, negation lists, literal duplication across chapters)
+- `[es]` and `[fr]` detection-signal sections in `framework.md` and `markers.md`
+- Field-testing the knowledge layer at book length (the revision cycle has been tested; see 0.3.0)
+- An `export-manuscript` skill wrapping `scripts/export`, to read its refusals aloud and offer to fix them
+- Field-testing `critique-chapter` on a real manuscript, then a worked example in `examples/`
+- Resuming the paused generation layer, loading `craft.md` and `writing.md`, once the critiques are calibrated
+- Per-skill worked examples in `examples/`
+
+## [0.4.0] — 2026-12-01
+
+The first tagged release. p10t now evaluates two kinds of writing — books and short texts — with two instruments each, and stops generating prose: the voice-reproduction layer is paused. A book can now be upgraded to a newer release without being recreated.
+
 ### Added
+
+- **`scripts/upgrade`, so a book is no longer frozen at the version it was copied from.** A book starts as a copy of p10t, and until now a fixed skill or a corrected template never reached a book that already existed. The script fetches a release tag and replaces only the machinery — `.claude/skills/`, `.project/templates/`, `scripts/`, `paused/`, `docs/` — and never the manuscript, `config/`, `knowledge/`, `reports/`, `CLAUDE.md` or `README.md`. Inside the machinery it never touches a file p10t did not ship (an author's own skill, a hand-written export template), **skips a file the author edited**, and removes only what p10t itself removed between the two versions. It is a dry run unless given `--apply`, refuses a working tree with uncommitted changes so the upgrade is always one reviewable diff, and commits nothing. Eighteen tests run it against real git repositories: an upstream with two releases, and a book with content of its own.
+- **`project.yaml → p10t`, the release a book's machinery came from** — what `scripts/upgrade` compares against to tell an author's edit from an old version. A book created before this release has none, so its first upgrade removes nothing and lists what it would have removed. `release.yml` now refuses to publish when the template's declared version does not match the tag, since every book created from that release would inherit the wrong history.
+- **A Quick start at the top of the README.** Prerequisites, installing the two short-text skills once into `~/.claude/skills/` so they work in any folder, and starting a book in four steps. Until now the first instruction a newcomer could act on was on line 534, after the philosophy, both category tables, the commit convention and the exporter.
+- **`examples/short-text/`** — a post, and the reports `analyze-text` and `critique-text` produced on it. The post was written for the demonstration and says so; the reports were made by agents that read only the skill files, and are shown unedited. The first runs surfaced sixteen places where the instructions could be read two ways — the same signal listed in two categories, "noticed at: density" undefined below 1,000 words, no definition of the opening and the close, formulas both excluded from and listed in the critique — all fixed in this release before the reports shown were produced.
 
 - **Short texts, as a second kind of writing the system evaluates.** Until now everything in p10t assumed a book — a manuscript of chapters, acts, a seven-question init, a persona built over months. Articles, posts, newsletters, tutorials, copy and emails fit none of that, and they are where most writing — and most generated writing — actually gets published. The unit for them is the **piece**: one file, or pasted text, with no project around it. Two skills handle pieces, and both are **self-contained** — each carries its references in its own directory and reads nothing from `.project/`, so either can be copied alone into any folder of texts or installed outside a book repository.
 - **The piece contract (`piece.md`), because a text is judged against what it sets out to do.** Frontmatter — `type`, `purpose`, `audience`, `channel`, `keep` — or, when missing, an inferred contract shown to the author and confirmed in one message before anything is judged: a critique against the wrong purpose is wrong in every finding without looking wrong. `purpose` names a change in the reader, not a topic. `keep` is the piece's preserve list and signature list in one. Seven **profiles** (`article`, `report`, `tutorial`, `social`, `newsletter`, `copy`, `email`, plus `other`) state what each form *requires* — numbered steps in a tutorial, line breaks in a post, the inverted pyramid in a report — and those conventions are never findings in either instrument. The file is shared by both skills and exists twice; the new `shared` check in `scripts/validate` fails when the copies drift.
@@ -76,20 +95,16 @@ Format based on [Keep a Changelog](https://keepachangelog.com/); versioning foll
 - **`scripts/scene-budget` is now Python**, on the shared word count, with the same output and exit codes. Two figures change by design: a bare dialogue dash no longer counts as a word, and a leading epigraph no longer counts. Titles with accented characters now align (the awk version padded by bytes). It had no tests; it now has them.
 - The README is repositioned around two instruments — marks of generation, and whether the writing works — for two kinds of text, books and pieces. It gains a **Short texts** section; the roadmap replaces "craft in the generation layer" with a calibration corpus for short texts, deterministic counts for the mechanical categories, and the conditions for resuming generation.
 
+- **`init-project` asks for the author's name**, folded into the first question so the interview stays at seven. Without it `author` stayed `{Your name}` and `scripts/export` refused to run — discovered at submission time, after months of writing. It also fills the title lines of `persona.md` and `style-guide.md`.
+- **`init-project` offers to remove what belongs to p10t rather than to the book**: `tests/` and `.github/workflows/` as a pair — on a book they ran p10t's own test suite on every push and would cut p10t releases on a tag — alongside `examples/` and `CHANGELOG.md`. It never offers the machinery the book uses.
+- **The scene-header rule moved from `manuscript/README.md` to `.project/templates/layout.md → Scene headers while drafting`.** Four skills cited it by path, and `init-project` offered to delete the file it lived in. The rule binds the agent, so it belongs with the machinery; `manuscript/README.md` is now a guide for the author, and deleting it changes nothing.
+
 ### Fixed
 
+- **A freshly initialized book failed its own CI.** The placeholder check required zero `{blanks}` in `persona.md` and `style-guide.md`, but the style guide is meant to fill as decisions are made — so a book with only its title and author set failed with eleven findings, and since the book inherited p10t's CI, every push came back red. The check now covers `project.yaml` and the two title lines `init-project` fills. A regression test builds that exact state from the shipped config.
+- **CI's test matrix is pinned to `ubuntu-24.04`.** `ubuntu-latest` moved to 26.04, which has no Python 3.9 build, and the 3.9 job failed at setup before running a test.
 - **The README's canonical directory tree showed `manuscript/Act 01/`**, a third arrangement matching neither `paths.naming` nor anything the skills resolve. It was the only place in the system describing manuscript organization, and it described one that did not exist.
 - **`.gitignore` ignored `export/` unanchored**, which also swallowed `.project/templates/export/` — a tracked directory. Anchored to the repository root.
-
-### Planned
-- A calibration corpus of real short texts in `[pt-BR]` and `[en]` — hand-written, generated, and generated then edited — run through `critique-text` and `analyze-text` before their thresholds are trusted
-- Deterministic counts in `scripts/` for the mechanically countable categories (dashes, single-line endings, negation lists, literal duplication across chapters)
-- `[es]` and `[fr]` detection-signal sections in `framework.md` and `markers.md`
-- Field-testing the knowledge layer at book length (the revision cycle has been tested; see 0.3.0)
-- An `export-manuscript` skill wrapping `scripts/export`, to read its refusals aloud and offer to fix them
-- Field-testing `critique-chapter` on a real manuscript, then a worked example in `examples/`
-- Resuming the paused generation layer, loading `craft.md` and `writing.md`, once the critiques are calibrated
-- Per-skill worked examples in `examples/`
 
 ## [0.3.0] — 2026-07-28
 

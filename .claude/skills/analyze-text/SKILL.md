@@ -74,10 +74,10 @@ Shared categories (1–12) first, then short-form (S1–S9). For every occurrenc
 - **Quote the exact text.** Never paraphrase.
 - **Check `keep`** → if listed, do not flag and do not count.
 - **Check the profile's requirements** → if the construction is the form this type of text requires, do not count it. Only its *stock wording* can be a marker.
-- **Note its position** — first line, last line, or body. A marker in the first or last line counts as noticed at one.
+- **Note its position** — opening, close, or body, as `markers.md → Positions` defines them. A marker in the opening or the close counts as noticed at one.
 - Otherwise → record it with the category's treatment.
 
-Template structure (S3) is detected as a sequence of moves across the whole piece, not as phrases. Formatting saturation (S6) is judged per piece.
+Template structure (S3), staircase paragraphs (S5) and formatting saturation (S6) are **shape findings**: each counts once per piece or sequence, beside — never instead of — the phrase markers inside it (`markers.md → Counting`, rule 5).
 
 ### Step 5 — Priorities
 
@@ -85,10 +85,12 @@ Order findings by `markers.md → Priorities`. State which categories reached th
 
 ### Step 6 — Write and report back
 
+Translate every heading, label and category name into the report's language — `markers.md` gives the `[pt-BR]` category names.
+
 ```markdown
 # Analysis — {piece title or file name}
 
-_{date} · {N} words · {type}, {channel} · {density reported | too short for a density}_
+_{date} · {N} words · {type}, {channel} · {density reported | too short for a density} · {N} phrase markers noticed, {M} shape findings_
 
 > This report describes constructions associated with generated text. It does not and cannot determine who wrote the text.
 
@@ -105,11 +107,11 @@ _{date} · {N} words · {type}, {channel} · {density reported | too short for a
 ## Clean
 {categories with no occurrence, one line}
 
-## Kept and conventions
-- {what was not counted because of `keep` or the profile, one line each}
+## Not counted
+- {what was not counted, one line each, with the reason: in `keep`, required by the profile, or an exception the category itself makes ("a list of exactly the three things there are")}
 ```
 
-Report back in the conversation: the top three priorities, the total of noticed markers, the file path. If S3 was found, say that the fix is structural and suggest `critique-text`.
+Report back in the conversation: the top three priorities, the two totals (phrase markers noticed, shape findings), the file path. If S3 was found, say that the fix is structural and suggest `critique-text`.
 
 ---
 

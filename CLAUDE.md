@@ -134,3 +134,4 @@ Four things bind regardless of target:
 - Generated drafts go to `_draft` files — **never** directly into manuscript files. The same holds for restructuring plans (`_restructure`) and outlines (`_outline`).
 - `review-revision` always writes its entry to `.project/reports/revision-log.md`. The learning layer reads nothing else.
 - Quality target and density ceiling overrides: `.project/config/style-guide.md`.
+- **The machinery is replaced on upgrade.** `scripts/upgrade` rewrites `.claude/skills/`, `.project/templates/`, `scripts/`, `paused/` and `docs/` from a p10t release, skipping files the author edited. Book-specific rules belong in `.project/config/style-guide.md` or `persona.md`, never in a skill or template file — an edit there is skipped by every upgrade from then on.

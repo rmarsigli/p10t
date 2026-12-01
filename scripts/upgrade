@@ -1,0 +1,281 @@
+#!/usr/bin/env python3
+"""p10t upgrade — bring a book's machinery to a newer p10t release.
+
+    scripts/upgrade                 show what upgrading to the latest release would do
+    scripts/upgrade --apply         do it
+    scripts/upgrade --to v0.5.0     a specific release instead of the latest
+    scripts/upgrade --from PATH     another source (a local clone, a fork)
+
+A book starts as a copy of p10t, and from that day the copy and p10t drift
+apart: a fixed skill, a corrected template, a new script never reaches a
+book that already exists. This closes that gap without touching anything
+that is the book's.
+
+What it replaces — the machinery, identical across books:
+
+    .claude/skills/   .project/templates/   scripts/   paused/   docs/
+
+What it never touches: the manuscript, translations, .project/config/
+(except the `p10t:` version line in project.yaml), .project/knowledge/,
+.project/reports/, CLAUDE.md, README.md — and, inside the machinery
+directories, any file p10t never shipped (a skill of your own, a
+hand-written export template).
+
+The rules, in order:
+
+  - **The working tree must be clean.** The upgrade is then exactly one
+    diff: review it with `git diff`, commit it as
+    `chore: upgrade p10t to vX.Y.Z`, or undo it with `git restore .` and
+    `git clean -fd`. Nothing is committed for you.
+  - **Dry run by default.** Without --apply, nothing is written.
+  - **A file you changed is skipped, not overwritten** — when the book's
+    current version is known (`p10t:` in project.yaml), a machinery file
+    that differs from what that version shipped is yours, and is listed
+    instead of replaced. --overwrite-modified replaces it anyway.
+  - **Only what p10t removed is removed** — a file shipped by the current
+    version and gone from the target. A book whose version is unknown
+    (created before v0.4.0) has nothing removed; candidates are listed.
+
+Requires git. Exit status: 0 on success or a clean dry run, 1 when refused.
+"""
+import os
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+DEFAULT_SOURCE = "https://github.com/rmarsigli/p10t.git"
+MACHINERY = (".claude/skills/", ".project/templates/", "scripts/", "paused/", "docs/")
+PROJECT_YAML = Path(".project/config/project.yaml")
+VERSION_LINE = re.compile(r'^p10t:\s*"?v?([0-9][0-9A-Za-z.\-]*)"?\s*(#.*)?$', re.M)
+TAG = re.compile(r"^v(\d+)\.(\d+)\.(\d+)$")
+
+
+class Refusal(Exception):
+    pass
+
+
+def git(root, *args, binary=False, check=True):
+    proc = subprocess.run(["git", *args], cwd=root, capture_output=True,
+                          text=not binary)
+    if check and proc.returncode != 0:
+        err = proc.stderr if not binary else proc.stderr.decode("utf-8", "replace")
+        raise Refusal("git %s failed: %s" % (" ".join(args[:2]), err.strip()))
+    return proc.stdout
+
+
+def current_version(root):
+    path = root / PROJECT_YAML
+    if not path.is_file():
+        raise Refusal("no %s — run this from the root of a p10t book" % PROJECT_YAML)
+    match = VERSION_LINE.search(path.read_text(encoding="utf-8"))
+    return match.group(1) if match else None
+
+
+def write_version(root, version):
+    path = root / PROJECT_YAML
+    text = path.read_text(encoding="utf-8")
+    line = 'p10t: "%s"           # p10t release this book\'s machinery comes from; scripts/upgrade updates it' % version
+    if VERSION_LINE.search(text):
+        text = VERSION_LINE.sub(line, text, count=1)
+    else:
+        text = line + "\n\n" + text
+    path.write_text(text, encoding="utf-8")
+
+
+def latest_tag(root, source):
+    out = git(root, "ls-remote", "--tags", "--refs", source)
+    tags = []
+    for row in out.splitlines():
+        name = row.rsplit("refs/tags/", 1)[-1]
+        m = TAG.match(name)
+        if m:
+            tags.append((tuple(int(g) for g in m.groups()), name))
+    if not tags:
+        raise Refusal("%s has no release tags (vX.Y.Z)" % source)
+    return max(tags)[1]
+
+
+def fetch(root, source, tag):
+    """Fetch one release tag into a private ref; return the ref or None."""
+    ref = "refs/p10t/%s" % tag
+    proc = subprocess.run(
+        ["git", "fetch", "--no-tags", "--quiet", source,
+         "+refs/tags/%s:%s" % (tag, ref)],
+        cwd=root, capture_output=True, text=True)
+    return ref if proc.returncode == 0 else None
+
+
+def tree(root, ref):
+    """{path: (mode, blob)} for every machinery file in a release."""
+    out = git(root, "ls-tree", "-r", "--full-tree", ref, "--", *MACHINERY)
+    files = {}
+    for row in out.splitlines():
+        meta, path = row.split("\t", 1)
+        mode, _kind, blob = meta.split()
+        files[path] = (mode, blob)
+    return files
+
+
+def local_blob(root, path):
+    p = root / path
+    if not p.is_file():
+        return None
+    return git(root, "hash-object", "--", path).strip()
+
+
+def plan(root, new, old):
+    """Decide, file by file, what an upgrade does."""
+    actions = {"add": [], "update": [], "remove": [], "modified": [],
+               "candidates": []}
+    for path, (mode, blob) in sorted(new.items()):
+        here = local_blob(root, path)
+        if here == blob:
+            if mode == "100755" and not os.access(root / path, os.X_OK):
+                actions["update"].append(path)
+            continue
+        if here is None:
+            actions["add"].append(path)
+        elif old is not None and (path not in old or here != old[path][1]):
+            # Either you edited a file p10t shipped, or you created a file at
+            # a path p10t has only now started to use. Both are yours.
+            actions["modified"].append(path)
+        else:
+            actions["update"].append(path)
+
+    tracked = git(root, "ls-files", "--", *MACHINERY).splitlines()
+    for path in sorted(set(tracked) - set(new)):
+        if old is None:
+            actions["candidates"].append(path)
+        elif path in old:
+            if local_blob(root, path) == old[path][1]:
+                actions["remove"].append(path)
+            else:
+                actions["modified"].append(path)
+    return actions
+
+
+def apply(root, ref, new, actions, overwrite_modified):
+    writes = actions["add"] + actions["update"]
+    if overwrite_modified:
+        writes += [p for p in actions["modified"] if p in new]
+    for path in writes:
+        mode, blob = new[path]
+        data = git(root, "cat-file", "blob", blob, binary=True)
+        target = root / path
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(data)
+        os.chmod(target, 0o755 if mode == "100755" else 0o644)
+    removes = list(actions["remove"])
+    if overwrite_modified:
+        removes += [p for p in actions["modified"] if p not in new]
+    for path in removes:
+        (root / path).unlink()
+        parent = (root / path).parent
+        while parent != root and parent.is_dir() and not any(parent.iterdir()):
+            parent.rmdir()
+            parent = parent.parent
+
+
+def report(out, actions, current, target, applied, overwrite_modified):
+    verb = "Upgraded" if applied else "Upgrading would change"
+    out("%s p10t %s → %s" % (verb, ("v" + current) if current else "(unknown version)", target))
+    out("")
+    labels = (
+        ("add", "add"), ("update", "update"), ("remove", "remove"),
+        ("modified", "skip — you changed it" if not overwrite_modified
+         else "overwrite — you changed it"),
+        ("candidates", "not removed — gone from p10t, but the book's version is unknown"),
+    )
+    for key, label in labels:
+        paths = actions[key]
+        if not paths:
+            continue
+        out("  %s (%d)" % (label, len(paths)))
+        for path in paths:
+            out("    %s" % path)
+        out("")
+    if not any(actions.values()):
+        out("  nothing to change — the machinery already matches %s" % target)
+        out("")
+
+
+def main(argv=None, out=print, root=None):
+    argv = list(sys.argv[1:] if argv is None else argv)
+    if argv and argv[0] in ("-h", "--help"):
+        out(__doc__.strip())
+        return 0
+    root = Path(root or Path.cwd()).resolve()
+
+    def value(flag):
+        if flag in argv:
+            i = argv.index(flag)
+            if i + 1 >= len(argv):
+                raise Refusal("%s needs a value" % flag)
+            v = argv[i + 1]
+            del argv[i:i + 2]
+            return v
+        return None
+
+    try:
+        source = value("--from") or DEFAULT_SOURCE
+        target = value("--to")
+        do_apply = "--apply" in argv
+        overwrite = "--overwrite-modified" in argv
+        argv = [a for a in argv if a not in ("--apply", "--overwrite-modified")]
+        if argv:
+            raise Refusal("unknown argument: %s" % argv[0])
+        if source != DEFAULT_SOURCE and Path(source).exists():
+            source = str(Path(source).resolve())
+        if target and not target.startswith("v"):
+            target = "v" + target
+
+        if not (root / ".git").exists():
+            raise Refusal("%s is not a git repository" % root)
+        if git(root, "status", "--porcelain").strip():
+            raise Refusal("the working tree has uncommitted changes. Commit or stash "
+                          "them first, so the upgrade is one diff you can review "
+                          "and undo.")
+        current = current_version(root)
+        target = target or latest_tag(root, source)
+        if current and "v" + current == target:
+            out("Already on p10t %s." % target)
+            return 0
+
+        new_ref = fetch(root, source, target)
+        if new_ref is None:
+            raise Refusal("could not fetch %s from %s" % (target, source))
+        old_ref = fetch(root, source, "v" + current) if current else None
+        if current and old_ref is None:
+            out("note: v%s could not be fetched; treating the current version "
+                "as unknown." % current)
+            current = None
+
+        new = tree(root, new_ref)
+        old = tree(root, old_ref) if old_ref else None
+        actions = plan(root, new, old)
+
+        if do_apply:
+            apply(root, new_ref, new, actions, overwrite)
+            write_version(root, target[1:])
+        report(out, actions, current, target, do_apply, overwrite)
+
+        if do_apply:
+            out("Nothing was committed. Review with `git diff`, then commit:")
+            out("    chore: upgrade p10t to %s" % target)
+            out("Undo with `git restore .` and `git clean -fd`.")
+            out("CLAUDE.md, README.md and .project/config/ are never touched; "
+                "compare them with the release by hand:")
+            out("    git diff %s -- CLAUDE.md .project/config/" % new_ref)
+        else:
+            out("Dry run — nothing was written. Run again with --apply.")
+        if source == DEFAULT_SOURCE:
+            out("Release notes: https://github.com/rmarsigli/p10t/releases/tag/%s" % target)
+        return 0
+    except Refusal as refusal:
+        out("upgrade: %s" % refusal)
+        return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
