@@ -98,8 +98,8 @@ _{date} · {N} words · {type}, {channel} · {density reported | too short for a
 1. {…}
 
 ## Noticed
-### {category} — {N} occurrence(s){, N,N/1k}
-1. "{literal quote}" — {position} · {treatment}
+### {category} — {N} occurrence(s){, N,N/1k}   ← or "shape finding" for S3, S5, S6
+1. "{literal quote}" — {position} · {treatment}{ · the call, when rule 2 decided between categories}
 
 ## Present, below notice
 - {category}: {N} — "{quote}"
