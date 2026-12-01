@@ -102,7 +102,7 @@ Then at most **three priorities**, highest level first: a piece-level problem be
 
 Write the critique in this shape:
 
-Translate every heading, label and category name into the report's language — `writing.md` gives the `[pt-BR]` forms. The contract status is one of three: **from the frontmatter** (every field present, nothing asked), **confirmed** (inferred, then confirmed by the author), or **inferred, not confirmed**.
+Translate every heading, label and category name into the report's language — `writing.md` gives the `[pt-BR]` forms of categories, groups, effects, severities, levels and verdicts; headings are translated plainly. The contract status is one of three (`[pt-BR]`: *do frontmatter*, *confirmado*, *inferido, não confirmado*): **from the frontmatter** (every field present, nothing asked), **confirmed** (inferred, then confirmed by the author), or **inferred, not confirmed**.
 
 ```markdown
 # Critique — {piece title or file name}

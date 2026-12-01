@@ -17,6 +17,8 @@ Worked samples showing what the system's outputs actually look like — the form
 
 **The reports are the skills' output, unedited.** Each was produced by an agent in a fresh context that read only the skill's own files and the post, and followed the protocol literally. They are shown as written, including the calls they made on borderline cases.
 
+**They are the second run.** The first run of each skill surfaced places where the instructions could be read two ways — sixteen between them; those were fixed, and the skills were run again. The second run raised eight smaller questions (where the close begins, what counts as a claim, how to number a list as a paragraph), answered in the skill files after these reports were written — so a report and the current instructions can differ on such a detail. The verdict did not move between runs: *ainda não cumpre*, decided by the same break in the opening.
+
 What the pair shows is the division of labour: `analyze-text` counts the constructions and says where they sit; `critique-text` judges whether the post does what its contract says — and the two meet on the same opening line from different sides, one counting a formula, the other recording a reader who scrolls past.
 
 These are not calibration evidence. One constructed post says nothing about where the thresholds should sit; that needs a corpus of real texts (see the README's Roadmap).
