@@ -34,7 +34,7 @@ Every finding carries five fields. A finding missing one is not finished.
 
 | Field | What it holds |
 |---|---|
-| **Location and quote** | Paragraph or section, plus the **literal** text. A long passage: opening + `[...]` + closing |
+| **Location and quote** | `§n` — the paragraph, counting paragraphs of prose from 1, frontmatter excluded — or the section heading, plus the **literal** text. A long passage: opening + `[...]` + closing |
 | **Reader effect** | What happens to the reader, from the closed list below |
 | **Mechanism** | Why the text produces that effect — the part that teaches |
 | **Severity** | `break`, `friction`, or `note` |
@@ -103,9 +103,11 @@ piece contract → keep
 
 | Problem | Home |
 |---|---|
-| Marks of generation — formulas, template structure, filler openers, uniformity | `analyze-text` |
+| Marks of generation, **as constructions** — formulas, template structure, filler openers, uniformity, counted | `analyze-text` |
 | Objective grammar and spelling errors | listed when noticed, never hunted — a proofread is a different job |
 | Whether a claim is true | nobody here — category 7 lists what needs checking |
+
+**A formula can produce a reader effect, and then both instruments see it — each its own part.** *"No mundo atual…"* opening a post is a construction `analyze-text` counts (S1) **and** an opening that does not earn the next line, which this instrument judges (category 4). The critique records the **effect** — the reader scrolls past — as its finding, names the formula under *Outside this instrument*, and links the two. It never counts the formula, and it never drops the effect because a formula caused it. The signals below that quote formulas are there to recognize the effect, not to tally the phrase.
 
 ---
 
@@ -113,21 +115,23 @@ piece contract → keep
 
 Four groups. **Promise** decides whether the piece knows what it is for; **structure** whether it is built to get there; **substance** whether it has something to deliver; **execution** how the page delivers it. Work in that order: a sentence fix in a piece with no purpose is wasted.
 
-| Group | # | Category |
-|---|---|---|
-| Promise | 1 | Purpose |
-| | 2 | Promise kept |
-| | 3 | Audience |
-| Structure | 4 | Opening |
-| | 5 | Progression |
-| | 6 | Ending |
-| Substance | 7 | Claims and support |
-| | 8 | Specificity |
-| | 9 | Contribution |
-| Execution | 10 | Clarity |
-| | 11 | Concision |
-| | 12 | Voice and register |
-| | 13 | Format |
+| Group | # | Category | `[pt-BR]` |
+|---|---|---|---|
+| Promise | 1 | Purpose | *Propósito* |
+| | 2 | Promise kept | *Promessa cumprida* |
+| | 3 | Audience | *Público* |
+| Structure | 4 | Opening | *Abertura* |
+| | 5 | Progression | *Progressão* |
+| | 6 | Ending | *Final* |
+| Substance | 7 | Claims and support | *Afirmações e sustentação* |
+| | 8 | Specificity | *Especificidade* |
+| | 9 | Contribution | *Contribuição* |
+| Execution | 10 | Clarity | *Clareza* |
+| | 11 | Concision | *Concisão* |
+| | 12 | Voice and register | *Voz e registro* |
+| | 13 | Format | *Formato* |
+
+Group names in `[pt-BR]`: *Promessa*, *Estrutura*, *Substância*, *Execução*.
 
 ---
 

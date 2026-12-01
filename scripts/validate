@@ -245,9 +245,19 @@ def check_skill_refs(root, report):
 
 PLACEHOLDER_RE = re.compile(r"\{[A-Za-z][^{}\n]{0,40}\}")
 
+# Files whose title line init-project fills. Only that line is checked: the
+# rest of persona.md and style-guide.md fills gradually, as the author makes
+# decisions, and a blank there is a decision not yet taken — not a defect.
+# Checking the whole file made every freshly initialized book fail.
+TITLED = ("config/persona.md", "config/style-guide.md")
+
 
 def check_placeholders(root, report):
-    """An initialized project has no {placeholders} left in its config."""
+    """An initialized project has no {placeholders} left where init fills them.
+
+    That is all of project.yaml, plus the title line of persona.md and
+    style-guide.md.
+    """
     yaml = root / ".project/config/project.yaml"
     if not yaml.is_file():
         report.skip("placeholders", "no .project/config/project.yaml")
@@ -259,26 +269,31 @@ def check_placeholders(root, report):
             "project is the uninitialized template — placeholders are expected",
         )
         return
-    for rel in ("config/project.yaml", "config/persona.md", "config/style-guide.md"):
+
+    fenced = False
+    for n, line in enumerate(text.splitlines(), 1):
+        if line.lstrip().startswith("```"):
+            fenced = not fenced
+            continue
+        if fenced:
+            continue
+        # Path patterns legitimately use braces: {act}.{chapter}.md
+        if "paths" in line or ".md" in line or "naming" in line:
+            continue
+        for hit in PLACEHOLDER_RE.findall(line):
+            report.fail("placeholders",
+                        f".project/config/project.yaml:{n}: unfilled {hit}")
+
+    for rel in TITLED:
         path = root / ".project" / rel
         if not path.is_file():
             continue
-        fenced = False
         for n, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
-            if line.lstrip().startswith("```"):
-                fenced = not fenced
-                continue
-            # A fenced block documents an entry format; its braces name a
-            # shape the author fills per entry, not a blank left in the file.
-            if fenced:
-                continue
-            # Path patterns legitimately use braces: {act}.{chapter}.md
-            if "paths" in line or ".md" in line:
-                continue
-            for hit in PLACEHOLDER_RE.findall(line):
-                report.fail(
-                    "placeholders", f".project/{rel}:{n}: unfilled {hit}"
-                )
+            if line.startswith("# "):
+                for hit in PLACEHOLDER_RE.findall(line):
+                    report.fail("placeholders",
+                                f".project/{rel}:{n}: unfilled {hit} in the title")
+                break
 
 
 # ── check 6 ────────────────────────────────────────────────────────────────

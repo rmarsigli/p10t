@@ -37,9 +37,10 @@ Instructions are in English. **Signals appear in the text's language**, because 
 **Occurrences** follow the rules of `framework.md`:
 
 1. **One occurrence = one instance of the pattern**, not one word. *"Sem filtro. Sem roteiro. Sem medo."* is one negation list.
-2. **An instance belongs to one category only** — its dominant one. State the call when it is close.
+2. **An instance belongs to one category only** — its dominant one. State the call when it is close. When an instance fits two categories, decide by **position first, then function**: in the first line it is S1, in the last paragraph S2; a line that closes a paragraph as its moral is 5; a claim of scale inside a sentence is S7. A signal is listed under one category only, so the list itself never forces a double count.
 3. **What the piece contract keeps is never counted** (`piece.md → keep`).
 4. **What the piece's profile requires is never counted** (`piece.md → Profiles`): numbered steps in a tutorial, line breaks in a post, a call to action in copy. Only the *stock wording* of a required move can be a marker — a call to respond is required in a post; *"E você, o que acha? Comenta aí!"* word for word, the same as ten thousand others, is the marker.
+5. **Shape findings are counted beside phrase findings, never instead of them.** S3 (template), S5 (staircase) and S6 (saturation) describe the shape of the whole piece or of a sequence; each counts **once** per piece or sequence, and the phrases inside it still count in their own categories. Report the two kinds as separate totals — *N phrase markers noticed, M shape findings* — never as one number.
 
 ### When to report a density
 
@@ -48,7 +49,17 @@ Instructions are in English. **Signals appear in the text's language**, because 
 | **1,000 words or more** — one long piece, or a collection | occurrences **and** density per 1,000 words, one decimal |
 | **Under 1,000 words** | occurrences and quotes only, with the line *too short for a density* |
 
-Below a thousand words a rate is noise. What a short piece has instead is **where** the marks sit: the first line of a post is read by everyone who sees it, the twelfth by a fraction. So every category carries a **noticed at** threshold — how many occurrences, in one piece, before a reader is likely to notice — and position counts: a marker in the first or last line counts as noticed at one.
+Below a thousand words a rate is noise. What a short piece has instead is **where** the marks sit: the first line of a post is read by everyone who sees it, the twelfth by a fraction. So every category carries a **noticed at** threshold — how many occurrences, in one piece, before a reader is likely to notice — and position counts: **a marker in the opening or the close counts as noticed at one**, whatever its category's threshold.
+
+**Positions**, defined once:
+
+| Position | Is |
+|---|---|
+| **opening** | the first line of prose after the frontmatter — in a post, what shows before "see more" |
+| **close** | the last paragraph of prose, ignoring a trailing block of hashtags, links or signature |
+| **body** | everything between |
+
+**A threshold of *density*** (categories 2, 3, 8) means: noticed only once a density can be reported, at 1,000 words or more. Below that, an occurrence in the opening or the close is noticed; any other is reported *below notice*.
 
 ---
 
@@ -56,28 +67,28 @@ Below a thousand words a rate is noise. What a short piece has instead is **wher
 
 Two groups. **Shared** categories come from `framework.md` and apply to any prose; they are defined here in short, for short texts. **Short-form** categories exist because short texts have structure fiction does not — an opening line that has to work alone, a call to action, a feed.
 
-| Group | # | Category | Noticed at |
-|---|---|---|---|
-| Shared | 1 | Binary antithesis | 2 |
-| | 2 | Triads | density |
-| | 3 | Hedging | density |
-| | 4 | Meta-commentary | 2 |
-| | 5 | Paragraph-closing maxim | 2 |
-| | 6 | Serial comparisons | 2 |
-| | 7 | Generated register | 2 distinct items |
-| | 8 | Lexical repetition | density, per word |
-| | 10 | Negation lists | 1 |
-| | 11 | Dash overuse | 3 in a piece under 500 words; density above |
-| | 12 | Rhythmic summaries | 1 |
-| Short-form | S1 | Opening formula | 1 |
-| | S2 | Closing formula | 1 |
-| | S3 | Template structure | 1 (it is the whole piece) |
-| | S4 | Announced reveal | 2 |
-| | S5 | Staircase paragraphs | 1 sequence |
-| | S6 | Formatting saturation | 1 piece |
-| | S7 | Inflated stakes | 2 |
-| | S8 | Empty authority | 1 |
-| | S9 | Reflexive balance | 1 |
+| Group | # | Category | `[pt-BR]` | Noticed at |
+|---|---|---|---|---|
+| Shared | 1 | Binary antithesis | *Antítese binária* | 2 |
+|  | 2 | Triads | *Tríades* | density |
+|  | 3 | Hedging | *Atenuação* | density |
+|  | 4 | Meta-commentary | *Metacomentário* | 2 |
+|  | 5 | Paragraph-closing maxim | *Máxima de fecho de parágrafo* | 2 |
+|  | 6 | Serial comparisons | *Comparações em série* | 2 |
+|  | 7 | Generated register | *Registro gerado* | 2 distinct items |
+|  | 8 | Lexical repetition | *Repetição lexical* | density, per word |
+|  | 10 | Negation lists | *Listas de negação* | 1 |
+|  | 11 | Dash overuse | *Excesso de travessão* | 3 in a piece under 500 words; density above |
+|  | 12 | Rhythmic summaries | *Resumos rítmicos* | 1 |
+| Short-form | S1 | Opening formula | *Fórmula de abertura* | 1 |
+|  | S2 | Closing formula | *Fórmula de fecho* | 1 |
+|  | S3 | Template structure | *Estrutura de molde* | 1 (it is the whole piece) |
+|  | S4 | Announced reveal | *Revelação anunciada* | 2 |
+|  | S5 | Staircase paragraphs | *Parágrafos em escada* | 1 sequence |
+|  | S6 | Formatting saturation | *Saturação de formatação* | 1 piece |
+|  | S7 | Inflated stakes | *Entusiasmo inflado* | 2 |
+|  | S8 | Empty authority | *Autoridade vazia* | 1 |
+|  | S9 | Reflexive balance | *Equilíbrio reflexo* | 1 |
 
 Numbers 1–12 keep their `framework.md` numbering so findings compare across the two instruments. **9 (symmetric dialogue), 13 (single-line chapter endings) and 14 (named emotion) are fiction categories** and are not used here; a narrative passage inside a piece can still carry them — note it under *Other*.
 
@@ -170,7 +181,7 @@ A last line on autopilot: the summary that repeats, the moral, the stock engagem
 
 ### S3. Template structure
 The whole piece poured into a known mould. The commonest in feeds: **hook → problem → "here's what I learned" → numbered lessons → one-line moral → engagement question.** Others: *"X lições que aprendi com Y"*, the before-after-bridge, the listicle whose items are each a bolded label and one sentence.
-- Detect it as a **sequence**, not as phrases: the moves are present, in that order, with nothing particular to this writer inside them.
+- Detect it as a **sequence**, not as phrases: the moves are present, in that order, and **the template's own moves** — hook, "what I learned", the lessons, the moral, the question — carry nothing particular to this writer. Specific material in the middle (the case, the figures) does not clear the template; it is what the piece should be built on instead.
 - **Not a marker:** a `tutorial` following the structure tutorials need; a template the author declared in `keep` because their audience expects it.
 - **Treatment:** this is rarely fixed at sentence level — say so, and point to `critique-text` (structure and contribution).
 
@@ -182,19 +193,27 @@ The text announcing that something is coming instead of saying it.
 
 ### S5. Staircase paragraphs
 Five or more consecutive one-sentence paragraphs, each a single beat, stepping down to a punchline — line breaks used for drama rather than for reading.
-- **Not a marker:** short paragraphs in `social`, which the profile requires for a phone screen. The marker is the **staircase** — the cadence built to a payoff, repeated — not the shortness.
+- **Not a marker:** short paragraphs in `social`, which the profile requires for a phone screen. The marker is the **staircase** — the cadence built down to a payoff — not the shortness. One staircase is enough to count.
 - **Treatment:** join the beats that are one thought; keep the break where the reader needs a breath.
 
 ### S6. Formatting saturation
 Form applied everywhere instead of where it helps: bold on many phrases, emoji as bullets (✅ 🚀 💡 👉 🔥), every list item a bolded label plus colon, headings in a 300-word piece, a block of more than five hashtags.
 - Judged per piece, not per occurrence: report what is saturated and with how many instances.
 - **Not a marker:** lists and headings in a `tutorial`; hashtags and emoji within the channel's norms.
+- **Channel norms, as defaults** (uncalibrated — the author's `keep` or a stated house style overrides them):
+
+  | Channel | Hashtags | Emoji |
+  |---|---|---|
+  | LinkedIn, Instagram, Facebook | up to 5, at the end | one or two as emphasis; none as bullets |
+  | X, Threads, Bluesky | up to 2 | one or two |
+  | newsletter, blog, site, email | none expected | none expected |
 - **Treatment:** keep the emphasis on the one thing that needs it; turn the bulleted argument back into prose.
 
 ### S7. Inflated stakes
 Enthusiasm and scale the content does not carry.
-- `[pt-BR]` *"revolucionário"*, *"isso muda tudo"*, *"surreal"*, *"inacreditável"*, *"o segredo que ninguém te conta"*, exclamation marks in sequence
-- `[en]` *"game-changing"*, *"mind-blowing"*, *"this changes everything"*, *"the secret nobody tells you"*
+- `[pt-BR]` *"revolucionário"*, *"surreal"*, *"inacreditável"*, *"o segredo que ninguém te conta"*, *"nunca foi tão importante"* (outside the opening), exclamation marks in sequence
+- `[en]` *"game-changing"*, *"mind-blowing"*, *"the secret nobody tells you"*, *"never been more important"* (outside the opening)
+- *"isso muda tudo"* / *"this changes everything"* closing a paragraph is category 5, not this one.
 - **Treatment:** the specific result, with its size.
 
 ### S8. Empty authority
@@ -234,7 +253,7 @@ Report them as **recurrences**: the phrase or the mould, and the pieces it appea
 There is no verdict on authorship and no score. The report ends with priorities, in this order:
 
 1. **Recurrences across a collection**
-2. **Markers in the opening and closing lines** (S1, S2, and any other category sitting there)
+2. **Markers in the opening and the close** (S1, S2, and any other category sitting there)
 3. **Template structure** (S3) — usually not a sentence problem; route to `critique-text`
 4. **Categories at or above their *noticed at* threshold**, most occurrences first
 5. Everything present but below notice — listed, not prioritized

@@ -88,30 +88,8 @@ Formatting conventions for dialogue, scene breaks, and in-world documents belong
 
 ## Scene headers while drafting — optional
 
-A chapter being drafted may carry its scene contracts as `##` headers, each ending in the word budget from the outline:
+A chapter being drafted may carry its scene contracts as `##` headers, each ending in the word budget from the outline — `## 2 - The six minutes - 900` — and `scripts/scene-budget` reports words written against words planned. They are scaffolding and come down when the chapter is finished.
 
-```markdown
-# 3
+**A chapter without them is a choice, never a defect**, and no skill will ask for them. The full rule, which binds the agent, is in `.project/templates/layout.md → Scene headers while drafting`.
 
-## 1 - The count - 250
-
-Prose.
-
-## 2 - The six minutes - 900
-
-Prose.
-
-## 3 - Not separating - 450
-```
-
-The last header sits over an empty section on purpose: you write *under* a budget rather than *against* a table in another file. `scripts/scene-budget` reads those headers back and reports words written against words planned.
-
-**They are scaffolding, and scaffolding comes down.** When the chapter is finished the `##` headers are deleted and only the `#` survives — that removal is the signal that the chapter is done, not a chore bolted onto export.
-
-### The rule that matters, and it binds the agent
-
-> **A chapter with no scene headers is a choice, not an omission. Never ask for them, never flag their absence, never add them unprompted.**
-
-Plenty of chapters are written straight through, and the author is the one who decides which. `scene-budget` reports such a file as a plain word count with no warning, and every skill that reads a chapter does the same. Treating a missing header as a defect would turn an optional aid into a demand — and a tool that nags about its own conventions stops being used.
-
-The corollary: **do not read structural meaning into the headers either.** They are a drafting aid. A chapter's real structure is what the prose does, which is what `restructure-chapter` and `check-arc` judge — from the page, never from the markup.
+This file is a guide for you. Deleting it changes nothing about how the skills behave.

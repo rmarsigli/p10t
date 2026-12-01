@@ -328,14 +328,48 @@ class TestPlaceholders(unittest.TestCase):
                 encoding="utf-8")
             self.assertEqual(failures(run(root), "placeholders"), [])
 
-    def test_unfenced_blank_in_style_guide_fails(self):
+    def test_gradual_blanks_in_the_style_guide_body_pass(self):
+        # The style guide fills as decisions are made; a blank in its body is
+        # a decision not taken yet, and a fresh book must not fail for it.
         with tempfile.TemporaryDirectory() as tmp:
             root = build(tmp, title='"Real Book"', author='"Ana Vilalba"')
             (root / ".project/config/style-guide.md").write_text(
-                "# Style\n\n## Quality target\n\n{How you define done.}\n",
+                "# Style Guide — Real Book\n\n## Quality target\n\n"
+                "{How you define done.}\n", encoding="utf-8")
+            self.assertEqual(failures(run(root), "placeholders"), [])
+
+    def test_unfilled_title_line_fails(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = build(tmp, title='"Real Book"', author='"Ana Vilalba"')
+            (root / ".project/config/style-guide.md").write_text(
+                "# Style Guide — {Book title}\n\n{How you define done.}\n",
                 encoding="utf-8")
+            (root / ".project/config/persona.md").write_text(
+                "# Persona — {Your name}\n", encoding="utf-8")
             found = failures(run(root), "placeholders")
-        self.assertEqual(len(found), 1)
+        self.assertEqual(len(found), 2)
+        self.assertTrue(all("title" in f for f in found))
+
+    def test_a_freshly_initialized_template_passes(self):
+        # The regression this check once caused: copy the shipped config,
+        # fill only what init-project fills, and the book must validate.
+        real = pathlib.Path(__file__).resolve().parents[1] / ".project" / "config"
+        with tempfile.TemporaryDirectory() as tmp:
+            root = build(tmp)
+            cfg = root / ".project" / "config"
+            yaml = (real / "project.yaml").read_text(encoding="utf-8")
+            yaml = yaml.replace('"{Title}"', '"O Galpão"').replace(
+                '"{Your name}"', '"Maria Teste"')
+            (cfg / "project.yaml").write_text(yaml, encoding="utf-8")
+            for name, old_title, new_title in (
+                    ("persona.md", "{Your name}", "Maria Teste"),
+                    ("style-guide.md", "{Book title}", "O Galpão")):
+                text = (real / name).read_text(encoding="utf-8")
+                (cfg / name).write_text(text.replace(old_title, new_title, 1),
+                                        encoding="utf-8")
+            report = run(root)
+        self.assertEqual(failures(report, "placeholders"), [])
+        self.assertFalse(skipped(report, "placeholders"))
 
 
 class TestRealRepository(unittest.TestCase):

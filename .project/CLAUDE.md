@@ -49,6 +49,8 @@ Nothing here is modified by a translation run. The localization skills read `con
 | `.project/knowledge/` | No — repopulate per book |
 | `.project/reports/` | No — generated during work |
 
+The reusable rows are what `scripts/upgrade` replaces from a newer p10t release; the others it never touches. The release this book's machinery came from is `config/project.yaml → p10t`.
+
 ## The two files that make the system work
 
 **`reports/preserve-list.md`** — phrases that must never be flagged as tics. Without it, analysis would suggest cutting the mantra that holds a character together.

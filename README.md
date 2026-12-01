@@ -6,6 +6,33 @@
 
 ---
 
+## Quick start
+
+**You need** [Claude Code](https://code.claude.com) (or another agent that can read files and run commands), git, and Python 3.9 or newer for the scripts. pandoc and typst only if you export a manuscript.
+
+### Evaluate a short text - no setup
+
+Install the two short-text skills once, for every project on your machine:
+
+```bash
+git clone https://github.com/rmarsigli/p10t.git
+mkdir -p ~/.claude/skills
+cp -r p10t/.claude/skills/critique-text p10t/.claude/skills/analyze-text ~/.claude/skills/
+```
+
+Then, in Claude Code, in any folder: *"critique this post: launch.md"* or *"check launch.md for AI marks"*. No contract in the file? The skill infers one and asks you to confirm it first. What you get back: [`examples/short-text/`](examples/short-text/).
+
+### Start a book
+
+1. **Use this template** on GitHub - and keep the new repository **private**, since it will hold your manuscript.
+2. Open it in Claude Code and say *"set up this book"*. Seven questions.
+3. Put your chapters in `manuscript/`, then: *"critique chapter 01.01"*, *"analyze chapter 01.01"* - and rule on every item with `R:`.
+4. When p10t releases a new version, `scripts/upgrade` shows what would change in your book's machinery; `scripts/upgrade --apply` does it, and never touches your manuscript or config.
+
+Everything below is reference.
+
+---
+
 ## In plain terms
 
 You are writing a book. You want a machine's help without the book ending up sounding like a machine wrote it.
@@ -120,6 +147,7 @@ Declaring "I used AI for 40% of this project" is honest. What changes with this 
 ├── docs/
 │   └── export.md                Dependencies and use of the exporter
 ├── scripts/
+│   ├── upgrade                  Brings a book's machinery to a newer p10t release
 │   ├── wordcount                The one word count every density divides by
 │   ├── scene-budget             Per-scene word counts vs. the header budgets
 │   ├── validate                 Structural checks over the markdown
@@ -520,7 +548,7 @@ scripts/validate      # six structural checks, no dependencies, one second
 | counts | prose saying "nineteen skills" when there are twenty-one |
 | paths | a machinery path named in the docs that does not exist |
 | skill-refs | a slash-command trigger, or a relationship table, naming an unimplemented skill |
-| placeholders | `{blanks}` left in config after `init-project` |
+| placeholders | `{blanks}` left after `init-project` in `project.yaml`, or in the title line of `persona.md` and `style-guide.md` - the rest of the style guide fills gradually and is never checked |
 | shared | a reference file two self-contained skills carry (`piece.md`) that differs between the copies |
 
 Paths under `manuscript/` and `translations/` are yours and are never checked; `paused/` is dormant and never checked; a changelog may name paths that were correctly removed; a check that does not apply to the repository's state is **skipped with a reason**, and a skip is never a failure.
@@ -533,15 +561,28 @@ There is nothing to deploy - p10t is a repository you copy - so `release.yml` is
 
 ## Starting a new book
 
-1. **Copy this repository** into the book folder.
-2. **Run `init-project`** - a seven-question interview configures `project.yaml` (including your output language), resets the project-specific files, and routes you to the right starting sequence. It never resets an active project and never wipes leftover content silently.
+1. **Use this template** on GitHub and keep the repository private - or copy this repository into the book folder.
+2. **Run `init-project`** - a seven-question interview configures `project.yaml` (title, author, output language, structure, layout), resets the project-specific files, and routes you to the right starting sequence. It never resets an active project and never wipes leftover content silently.
 3. **Place your manuscript** in `manuscript/`, markdown, one file per chapter (or point `init-project` at an existing folder).
 4. **Run `critique-chapter`, then `analyze-chapter`,** on the chapter you consider most *yours*, and start the cycle.
 5. **Rule on every item.** The constructions you defend become the first entries in `persona.md`; after three or four revised chapters, `consolidate-style` turns the patterns into rules.
 
 > **Tip:** the chapter most *yours* establishes the baseline for what is voice and what is noise. `persona.md` starts empty on purpose - it is built from your decisions, not from a questionnaire.
 
-**Evaluating short texts instead of a book?** Skip all of the above. `critique-text` and `analyze-text` run on any file or pasted text, with no initialization.
+**Evaluating short texts instead of a book?** Skip all of the above - see [Quick start](#quick-start).
+
+**`init-project` offers to remove what belongs to p10t rather than to your book** - `examples/`, `CHANGELOG.md`, and `tests/` together with `.github/workflows/`, which would otherwise run p10t's own test suite on every push of your manuscript. It offers; you decide.
+
+### Keeping a book up to date
+
+A book starts as a copy of p10t, and from then on a fixed skill or a corrected template never reaches it on its own. `scripts/upgrade` closes that gap:
+
+```sh
+scripts/upgrade                # dry run: what upgrading to the latest release would change
+scripts/upgrade --apply        # do it - then review with git diff and commit
+```
+
+It replaces only the machinery - `.claude/skills/`, `.project/templates/`, `scripts/`, `paused/`, `docs/` - and never your manuscript, `config/`, `knowledge/`, `reports/`, `CLAUDE.md` or `README.md`. Inside the machinery directories it never touches a file p10t did not ship, skips a file you edited, and removes only what p10t itself removed. It refuses to run on a working tree with uncommitted changes, so the upgrade is always one diff you can read and undo, and it commits nothing. The release a book's machinery came from is the `p10t:` line in `project.yaml`; a book created before v0.4.0 has none, so its first upgrade removes nothing and lists what it would have.
 
 ---
 

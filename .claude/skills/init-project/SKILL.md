@@ -44,7 +44,7 @@ Check what exists:
 
 Seven questions, one message:
 
-1. **Title** (working title is fine)
+1. **Title and author** — the working title is fine; the author name exactly as it should appear on the title page (a pen name is fine). `scripts/export` refuses to run without one, so it is asked now rather than discovered at submission time
 2. **Output language** — the language of the manuscript and of all generated output. **If it is not `pt-BR` or `en`, say so plainly**: the framework's detection signals are calibrated for those two, and other languages inherit the definitions, ceilings, and treatments but need their signals adapted. Note it in `style-guide.md → Density ceilings → Language adaptation` so analyses stay comparable
 3. **Genre and audience** (one line)
 4. **Structure** — chapters grouped in acts/parts? Interludes? Rough planned count?
@@ -54,12 +54,18 @@ Seven questions, one message:
 
 ### Step 3 — Apply
 
-- Fill `project.yaml` completely — including derived fields (naming pattern from the structure answer, `paths.manuscript`/`paths.layout`/`paths.analyses` from Q5–6). **Zero-pad the numbers in `paths.naming`**: ordering is lexicographic, so unpadded ids sort `10` before `2`
+- Fill `project.yaml` completely — `title` and `author` from Q1, and derived fields (naming pattern from the structure answer, `paths.manuscript`/`paths.layout`/`paths.analyses` from Q5–6). **Zero-pad the numbers in `paths.naming`**: ordering is lexicographic, so unpadded ids sort `10` before `2`
 - If an existing manuscript was found in Step 1, check it against the declared layout and report any mismatch — **never move the author's files during init**
 - Update the root `CLAUDE.md`: title, structure section, paths
+- Fill the title lines of `config/persona.md` (`# Persona — {author}`) and `config/style-guide.md` (`# Style Guide — {title}`). **Leave the rest of the style guide's blanks alone**: it is filled gradually, as decisions are made, and `scripts/validate` only checks those two title lines and `project.yaml`
 - Verify project-specific files are blank templates; if this is a copy from a previous book, **list any file still carrying old content** (previous persona, old preserve list) and confirm before clearing each — never silently wipe
 - Confirm generic machinery intact: `.claude/skills/`, `.project/templates/`
-- Offer to remove the template's own artifacts, which belong to p10t rather than to this book: `examples/`, `manuscript/README.md`, and this repo's `CHANGELOG.md`. Offer, do not delete — some authors keep `examples/` as a reference
+- Offer to remove the template's own artifacts, which belong to p10t rather than to this book. Offer, do not delete — list them, say what each is, and remove only what the author confirms:
+  - `examples/` — worked samples of the system's outputs; some authors keep them as a reference
+  - `manuscript/README.md` — a guide for the author; the rules the skills follow live in `.project/templates/`, so deleting it changes nothing
+  - `CHANGELOG.md` — p10t's own history, not the book's
+  - `tests/` **and** `.github/workflows/`, together — p10t's test suite, and the CI and release workflows that run it. On a book repository they run p10t's tests on every push and would cut p10t releases on a tag; neither is about the book. Offer them as a pair: removing `tests/` alone leaves a CI job with nothing to run
+  - Never offer `.claude/skills/`, `.project/templates/`, `scripts/`, `paused/` or `docs/` — they are machinery the book uses, and `scripts/upgrade` replaces them on the next p10t release
 
 ### Step 4 — Report the configuration
 
