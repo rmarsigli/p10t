@@ -19,7 +19,7 @@ Four directories, each with one job:
 | `reports/` | ── **WHAT HAS BEEN FOUND** ── analyses, critiques, preserve list, recurrence map, decision history | `analyze-chapter`, `critique-chapter`, `scan-recurrences`, `review-revision`, `review-book` |
 | `templates/` | ── **REUSABLE SKELETONS** ── the 14 marker categories, the 11 craft categories, the layout and localization resolvers, output shapes | never — these are the machinery |
 
-The canonical file-by-file tree lives in the p10t [README](https://github.com/rmarsigli/p10t#structure), kept in one place so it cannot drift out of sync with this file.
+The canonical file-by-file tree lives in `docs/structure.md`, kept in one place so it cannot drift out of sync with this file.
 
 ## Density
 

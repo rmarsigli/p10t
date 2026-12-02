@@ -15,6 +15,11 @@ Format based on [Keep a Changelog](https://keepachangelog.com/); versioning foll
 - Resuming the paused generation layer, loading `craft.md` and `writing.md`, once the critiques are calibrated
 - Per-skill worked examples in `examples/`
 
+### Changed
+- **The README is an entry point again, and the reference moved to `docs/`.** It had grown to about 8,000 words, with the first actionable instruction followed by 7,800 words of reference in the same file. It now holds the quick start, what p10t does and does not do, and an index (about 700 words). Nothing was dropped: the sections live on as `docs/why.md`, `docs/instruments.md`, `docs/skills.md`, `docs/workflow.md`, `docs/structure.md`, `docs/commits.md`, `docs/checks.md` and `docs/roadmap.md`. Since `docs/` is machinery, `scripts/upgrade` now carries the reference into existing books, which the README never did.
+- `CLAUDE.md` and `.project/CLAUDE.md` point to `docs/structure.md` and `docs/commits.md` as the canonical versions, instead of to README anchors on GitHub. A book created before this change keeps the old links in its own `CLAUDE.md`, which `scripts/upgrade` never touches.
+- `scripts/validate` checks the spelled-out skill count in `docs/skills.md` and `docs/roadmap.md` as well.
+
 ## [0.4.0] — 2026-12-01
 
 The first tagged release. p10t now evaluates two kinds of writing — books and short texts — with two instruments each, and stops generating prose: the voice-reproduction layer is paused. A book can now be upgraded to a newer release without being recreated.
