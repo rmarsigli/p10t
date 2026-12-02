@@ -27,7 +27,10 @@ SKILLS_DIR = Path(".claude/skills")
 MACHINERY = (".project/", ".claude/", "scripts/", "tests/", "docs/")
 
 # Files whose prose states how many skills there are.
-COUNTED_IN = ("README.md", "CLAUDE.md", ".project/CLAUDE.md")
+COUNTED_IN = (
+    "README.md", "CLAUDE.md", ".project/CLAUDE.md",
+    "docs/skills.md", "docs/roadmap.md",
+)
 
 NUMBER_WORDS = {
     "one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6,

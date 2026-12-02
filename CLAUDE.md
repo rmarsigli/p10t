@@ -24,7 +24,7 @@ Two roots, one job each:
 
 Skills read from and write to `.project/`; the manuscript lives in `manuscript/`.
 
-Full directory tree: see the **Structure** section of the p10t [README](https://github.com/rmarsigli/p10t#structure) — it is the canonical version, kept in one place so it cannot drift.
+Full directory tree: `docs/structure.md` — it is the canonical version, kept in one place so it cannot drift.
 
 ## Skills
 
@@ -82,7 +82,7 @@ Both judge against the piece's **contract** — type, purpose, audience, channel
 
 ## Commits
 
-Book repositories use p10t's own commit convention — `type(scope)!: subject`, one line, in English, with ten types across four families. It is documented in the **Commits** section of the p10t [README](https://github.com/rmarsigli/p10t#commits), which is the canonical version.
+Book repositories use p10t's own commit convention — `type(scope)!: subject`, one line, in English, with ten types across four families. It is documented in `docs/commits.md`, which is the canonical version.
 
 Three rules bind every skill:
 
